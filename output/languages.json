@@ -4,12 +4,12 @@
     {
       "name": "PHP",
       "bytes": 58398236,
-      "percent": 48.88
+      "percent": 48.87
     },
     {
       "name": "JavaScript",
       "bytes": 37160744,
-      "percent": 31.11
+      "percent": 31.1
     },
     {
       "name": "Jupyter Notebook",
@@ -34,7 +34,7 @@
     {
       "name": "SCSS",
       "bytes": 698925,
-      "percent": 0.59
+      "percent": 0.58
     },
     {
       "name": "Vue",
@@ -48,8 +48,8 @@
     },
     {
       "name": "C#",
-      "bytes": 138707,
-      "percent": 0.12
+      "bytes": 162758,
+      "percent": 0.14
     },
     {
       "name": "Java",
@@ -175,13 +175,13 @@
   "domains": [
     {
       "name": "Backend",
-      "bytes": 58809250,
-      "percent": 49.23
+      "bytes": 58833301,
+      "percent": 49.24
     },
     {
       "name": "Frontend",
       "bytes": 50007781,
-      "percent": 41.86
+      "percent": 41.85
     },
     {
       "name": "Data / ML",
