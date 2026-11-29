@@ -7,31 +7,31 @@
 <text x="28.0" y="69" text-anchor="middle" fill="#0B0B10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8" font-weight="700">PH</text>
 <text x="42" y="70" fill="#F4F0F7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">PHP</text>
 <rect x="138" y="61" width="272" height="8" rx="4" fill="#1E1E2A"/>
-<rect x="138" y="61" width="132.93" height="8" rx="4" fill="#4F5D95"/>
-<text x="448" y="70" text-anchor="end" fill="#2DE2E6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">48.9%</text>
+<rect x="138" y="61" width="132.85" height="8" rx="4" fill="#4F5D95"/>
+<text x="448" y="70" text-anchor="end" fill="#2DE2E6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">48.8%</text>
 <rect x="20" y="80" width="16" height="16" rx="4" fill="#f1e05a"/>
 <text x="28.0" y="91" text-anchor="middle" fill="#0B0B10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8" font-weight="700">JA</text>
 <text x="42" y="92" fill="#F4F0F7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">JavaScript</text>
 <rect x="138" y="83" width="272" height="8" rx="4" fill="#1E1E2A"/>
-<rect x="138" y="83" width="84.59" height="8" rx="4" fill="#f1e05a"/>
+<rect x="138" y="83" width="84.54" height="8" rx="4" fill="#f1e05a"/>
 <text x="448" y="92" text-anchor="end" fill="#2DE2E6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">31.1%</text>
 <rect x="20" y="102" width="16" height="16" rx="4" fill="#DA5B0B"/>
 <text x="28.0" y="113" text-anchor="middle" fill="#0B0B10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8" font-weight="700">JU</text>
 <text x="42" y="114" fill="#F4F0F7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Jupyter Not…</text>
 <rect x="138" y="105" width="272" height="8" rx="4" fill="#1E1E2A"/>
-<rect x="138" y="105" width="23.11" height="8" rx="4" fill="#DA5B0B"/>
+<rect x="138" y="105" width="23.10" height="8" rx="4" fill="#DA5B0B"/>
 <text x="448" y="114" text-anchor="end" fill="#2DE2E6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">8.5%</text>
 <rect x="20" y="124" width="16" height="16" rx="4" fill="#563d7c"/>
 <text x="28.0" y="135" text-anchor="middle" fill="#0B0B10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8" font-weight="700">CS</text>
 <text x="42" y="136" fill="#F4F0F7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">CSS</text>
 <rect x="138" y="127" width="272" height="8" rx="4" fill="#1E1E2A"/>
-<rect x="138" y="127" width="16.72" height="8" rx="4" fill="#563d7c"/>
+<rect x="138" y="127" width="16.71" height="8" rx="4" fill="#563d7c"/>
 <text x="448" y="136" text-anchor="end" fill="#2DE2E6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">6.1%</text>
 <rect x="20" y="146" width="16" height="16" rx="4" fill="#3178c6"/>
 <text x="28.0" y="157" text-anchor="middle" fill="#0B0B10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8" font-weight="700">TY</text>
 <text x="42" y="158" fill="#F4F0F7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">TypeScript</text>
 <rect x="138" y="149" width="272" height="8" rx="4" fill="#1E1E2A"/>
-<rect x="138" y="149" width="7.24" height="8" rx="4" fill="#3178c6"/>
+<rect x="138" y="149" width="7.23" height="8" rx="4" fill="#3178c6"/>
 <text x="448" y="158" text-anchor="end" fill="#2DE2E6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">2.7%</text>
 <rect x="20" y="168" width="16" height="16" rx="4" fill="#e34c26"/>
 <text x="28.0" y="179" text-anchor="middle" fill="#0B0B10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8" font-weight="700">HT</text>
@@ -62,7 +62,7 @@
 <text x="42" y="268" fill="#F4F0F7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">C#</text>
 <rect x="138" y="259" width="272" height="8" rx="4" fill="#1E1E2A"/>
 <rect x="138" y="259" width="3.00" height="8" rx="4" fill="#178600"/>
-<text x="448" y="268" text-anchor="end" fill="#2DE2E6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">0.1%</text>
+<text x="448" y="268" text-anchor="end" fill="#2DE2E6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">0.2%</text>
 <rect x="20" y="278" width="16" height="16" rx="4" fill="#b07219"/>
 <text x="28.0" y="289" text-anchor="middle" fill="#0B0B10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8" font-weight="700">JA</text>
 <text x="42" y="290" fill="#F4F0F7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Java</text>
@@ -87,77 +87,77 @@
 <rect x="138" y="347" width="272" height="8" rx="4" fill="#1E1E2A"/>
 <rect x="138" y="347" width="3.00" height="8" rx="4" fill="hsl(137 72% 58%)"/>
 <text x="448" y="356" text-anchor="end" fill="#2DE2E6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">0.1%</text>
-<rect x="20" y="366" width="16" height="16" rx="4" fill="#ff5a03"/>
-<text x="28.0" y="377" text-anchor="middle" fill="#0B0B10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8" font-weight="700">AS</text>
-<text x="42" y="378" fill="#F4F0F7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Astro</text>
+<rect x="20" y="366" width="16" height="16" rx="4" fill="#F05138"/>
+<text x="28.0" y="377" text-anchor="middle" fill="#0B0B10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8" font-weight="700">SW</text>
+<text x="42" y="378" fill="#F4F0F7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Swift</text>
 <rect x="138" y="369" width="272" height="8" rx="4" fill="#1E1E2A"/>
-<rect x="138" y="369" width="3.00" height="8" rx="4" fill="#ff5a03"/>
+<rect x="138" y="369" width="3.00" height="8" rx="4" fill="#F05138"/>
 <text x="448" y="378" text-anchor="end" fill="#2DE2E6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">0.0%</text>
-<rect x="20" y="388" width="16" height="16" rx="4" fill="#ff3e00"/>
-<text x="28.0" y="399" text-anchor="middle" fill="#0B0B10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8" font-weight="700">SV</text>
-<text x="42" y="400" fill="#F4F0F7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Svelte</text>
+<rect x="20" y="388" width="16" height="16" rx="4" fill="#ff5a03"/>
+<text x="28.0" y="399" text-anchor="middle" fill="#0B0B10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8" font-weight="700">AS</text>
+<text x="42" y="400" fill="#F4F0F7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Astro</text>
 <rect x="138" y="391" width="272" height="8" rx="4" fill="#1E1E2A"/>
-<rect x="138" y="391" width="3.00" height="8" rx="4" fill="#ff3e00"/>
+<rect x="138" y="391" width="3.00" height="8" rx="4" fill="#ff5a03"/>
 <text x="448" y="400" text-anchor="end" fill="#2DE2E6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">0.0%</text>
-<rect x="20" y="410" width="16" height="16" rx="4" fill="#198CE7"/>
-<text x="28.0" y="421" text-anchor="middle" fill="#0B0B10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8" font-weight="700">R</text>
-<text x="42" y="422" fill="#F4F0F7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">R</text>
+<rect x="20" y="410" width="16" height="16" rx="4" fill="#ff3e00"/>
+<text x="28.0" y="421" text-anchor="middle" fill="#0B0B10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8" font-weight="700">SV</text>
+<text x="42" y="422" fill="#F4F0F7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Svelte</text>
 <rect x="138" y="413" width="272" height="8" rx="4" fill="#1E1E2A"/>
-<rect x="138" y="413" width="3.00" height="8" rx="4" fill="#198CE7"/>
+<rect x="138" y="413" width="3.00" height="8" rx="4" fill="#ff3e00"/>
 <text x="448" y="422" text-anchor="end" fill="#2DE2E6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">0.0%</text>
-<rect x="460" y="58" width="16" height="16" rx="4" fill="#f34b7d"/>
-<text x="468.0" y="69" text-anchor="middle" fill="#0B0B10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8" font-weight="700">C+</text>
-<text x="482" y="70" fill="#F4F0F7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">C++</text>
+<rect x="460" y="58" width="16" height="16" rx="4" fill="#198CE7"/>
+<text x="468.0" y="69" text-anchor="middle" fill="#0B0B10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8" font-weight="700">R</text>
+<text x="482" y="70" fill="#F4F0F7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">R</text>
 <rect x="578" y="61" width="272" height="8" rx="4" fill="#1E1E2A"/>
-<rect x="578" y="61" width="3.00" height="8" rx="4" fill="#f34b7d"/>
+<rect x="578" y="61" width="3.00" height="8" rx="4" fill="#198CE7"/>
 <text x="888" y="70" text-anchor="end" fill="#2DE2E6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">0.0%</text>
-<rect x="460" y="80" width="16" height="16" rx="4" fill="hsl(5 72% 58%)"/>
-<text x="468.0" y="91" text-anchor="middle" fill="#0B0B10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8" font-weight="700">CM</text>
-<text x="482" y="92" fill="#F4F0F7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">CMake</text>
+<rect x="460" y="80" width="16" height="16" rx="4" fill="#f34b7d"/>
+<text x="468.0" y="91" text-anchor="middle" fill="#0B0B10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8" font-weight="700">C+</text>
+<text x="482" y="92" fill="#F4F0F7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">C++</text>
 <rect x="578" y="83" width="272" height="8" rx="4" fill="#1E1E2A"/>
-<rect x="578" y="83" width="3.00" height="8" rx="4" fill="hsl(5 72% 58%)"/>
+<rect x="578" y="83" width="3.00" height="8" rx="4" fill="#f34b7d"/>
 <text x="888" y="92" text-anchor="end" fill="#2DE2E6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">0.0%</text>
-<rect x="460" y="102" width="16" height="16" rx="4" fill="#00ADD8"/>
-<text x="468.0" y="113" text-anchor="middle" fill="#0B0B10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8" font-weight="700">GO</text>
-<text x="482" y="114" fill="#F4F0F7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Go</text>
+<rect x="460" y="102" width="16" height="16" rx="4" fill="hsl(5 72% 58%)"/>
+<text x="468.0" y="113" text-anchor="middle" fill="#0B0B10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8" font-weight="700">CM</text>
+<text x="482" y="114" fill="#F4F0F7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">CMake</text>
 <rect x="578" y="105" width="272" height="8" rx="4" fill="#1E1E2A"/>
-<rect x="578" y="105" width="3.00" height="8" rx="4" fill="#00ADD8"/>
+<rect x="578" y="105" width="3.00" height="8" rx="4" fill="hsl(5 72% 58%)"/>
 <text x="888" y="114" text-anchor="end" fill="#2DE2E6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">0.0%</text>
-<rect x="460" y="124" width="16" height="16" rx="4" fill="#fcb32c"/>
-<text x="468.0" y="135" text-anchor="middle" fill="#0B0B10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8" font-weight="700">MD</text>
-<text x="482" y="136" fill="#F4F0F7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">MDX</text>
+<rect x="460" y="124" width="16" height="16" rx="4" fill="#00ADD8"/>
+<text x="468.0" y="135" text-anchor="middle" fill="#0B0B10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8" font-weight="700">GO</text>
+<text x="482" y="136" fill="#F4F0F7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Go</text>
 <rect x="578" y="127" width="272" height="8" rx="4" fill="#1E1E2A"/>
-<rect x="578" y="127" width="3.00" height="8" rx="4" fill="#fcb32c"/>
+<rect x="578" y="127" width="3.00" height="8" rx="4" fill="#00ADD8"/>
 <text x="888" y="136" text-anchor="end" fill="#2DE2E6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">0.0%</text>
-<rect x="460" y="146" width="16" height="16" rx="4" fill="hsl(20 72% 58%)"/>
-<text x="468.0" y="157" text-anchor="middle" fill="#0B0B10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8" font-weight="700">HA</text>
-<text x="482" y="158" fill="#F4F0F7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Handlebars</text>
+<rect x="460" y="146" width="16" height="16" rx="4" fill="#fcb32c"/>
+<text x="468.0" y="157" text-anchor="middle" fill="#0B0B10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8" font-weight="700">MD</text>
+<text x="482" y="158" fill="#F4F0F7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">MDX</text>
 <rect x="578" y="149" width="272" height="8" rx="4" fill="#1E1E2A"/>
-<rect x="578" y="149" width="3.00" height="8" rx="4" fill="hsl(20 72% 58%)"/>
+<rect x="578" y="149" width="3.00" height="8" rx="4" fill="#fcb32c"/>
 <text x="888" y="158" text-anchor="end" fill="#2DE2E6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">0.0%</text>
-<rect x="460" y="168" width="16" height="16" rx="4" fill="hsl(271 72% 58%)"/>
+<rect x="460" y="168" width="16" height="16" rx="4" fill="hsl(20 72% 58%)"/>
 <text x="468.0" y="179" text-anchor="middle" fill="#0B0B10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8" font-weight="700">HA</text>
-<text x="482" y="180" fill="#F4F0F7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Hack</text>
+<text x="482" y="180" fill="#F4F0F7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Handlebars</text>
 <rect x="578" y="171" width="272" height="8" rx="4" fill="#1E1E2A"/>
-<rect x="578" y="171" width="3.00" height="8" rx="4" fill="hsl(271 72% 58%)"/>
+<rect x="578" y="171" width="3.00" height="8" rx="4" fill="hsl(20 72% 58%)"/>
 <text x="888" y="180" text-anchor="end" fill="#2DE2E6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">0.0%</text>
-<rect x="460" y="190" width="16" height="16" rx="4" fill="hsl(225 72% 58%)"/>
-<text x="468.0" y="201" text-anchor="middle" fill="#0B0B10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8" font-weight="700">ST</text>
-<text x="482" y="202" fill="#F4F0F7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Stylus</text>
+<rect x="460" y="190" width="16" height="16" rx="4" fill="hsl(271 72% 58%)"/>
+<text x="468.0" y="201" text-anchor="middle" fill="#0B0B10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8" font-weight="700">HA</text>
+<text x="482" y="202" fill="#F4F0F7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Hack</text>
 <rect x="578" y="193" width="272" height="8" rx="4" fill="#1E1E2A"/>
-<rect x="578" y="193" width="3.00" height="8" rx="4" fill="hsl(225 72% 58%)"/>
+<rect x="578" y="193" width="3.00" height="8" rx="4" fill="hsl(271 72% 58%)"/>
 <text x="888" y="202" text-anchor="end" fill="#2DE2E6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">0.0%</text>
-<rect x="460" y="212" width="16" height="16" rx="4" fill="hsl(253 72% 58%)"/>
-<text x="468.0" y="223" text-anchor="middle" fill="#0B0B10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8" font-weight="700">PL</text>
-<text x="482" y="224" fill="#F4F0F7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">PLpgSQL</text>
+<rect x="460" y="212" width="16" height="16" rx="4" fill="hsl(225 72% 58%)"/>
+<text x="468.0" y="223" text-anchor="middle" fill="#0B0B10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8" font-weight="700">ST</text>
+<text x="482" y="224" fill="#F4F0F7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Stylus</text>
 <rect x="578" y="215" width="272" height="8" rx="4" fill="#1E1E2A"/>
-<rect x="578" y="215" width="3.00" height="8" rx="4" fill="hsl(253 72% 58%)"/>
+<rect x="578" y="215" width="3.00" height="8" rx="4" fill="hsl(225 72% 58%)"/>
 <text x="888" y="224" text-anchor="end" fill="#2DE2E6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">0.0%</text>
-<rect x="460" y="234" width="16" height="16" rx="4" fill="#F05138"/>
-<text x="468.0" y="245" text-anchor="middle" fill="#0B0B10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8" font-weight="700">SW</text>
-<text x="482" y="246" fill="#F4F0F7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Swift</text>
+<rect x="460" y="234" width="16" height="16" rx="4" fill="hsl(253 72% 58%)"/>
+<text x="468.0" y="245" text-anchor="middle" fill="#0B0B10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8" font-weight="700">PL</text>
+<text x="482" y="246" fill="#F4F0F7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">PLpgSQL</text>
 <rect x="578" y="237" width="272" height="8" rx="4" fill="#1E1E2A"/>
-<rect x="578" y="237" width="3.00" height="8" rx="4" fill="#F05138"/>
+<rect x="578" y="237" width="3.00" height="8" rx="4" fill="hsl(253 72% 58%)"/>
 <text x="888" y="246" text-anchor="end" fill="#2DE2E6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">0.0%</text>
 <rect x="460" y="256" width="16" height="16" rx="4" fill="#384d54"/>
 <text x="468.0" y="267" text-anchor="middle" fill="#0B0B10" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8" font-weight="700">DO</text>
