@@ -71,7 +71,7 @@ export const career: CareerItem[] = [
 	},
 	{
 		period: '2023.10 — Present',
-		role: '広報 / エンジニア',
+		role: '広報・エンジニア・研究員',
 		org: '特定非営利活動法人 学び足しデザイン工房',
 		orgUrl: 'https://upskillingjp.org/',
 		logoPath: '/images/logos/upskilling.png',
