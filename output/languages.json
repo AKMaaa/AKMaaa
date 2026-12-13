@@ -4,26 +4,26 @@
     {
       "name": "PHP",
       "bytes": 58398236,
-      "percent": 48.84
+      "percent": 48.77
     },
     {
       "name": "JavaScript",
-      "bytes": 37160744,
+      "bytes": 37211468,
       "percent": 31.08
     },
     {
       "name": "Jupyter Notebook",
       "bytes": 10154530,
-      "percent": 8.49
+      "percent": 8.48
     },
     {
       "name": "CSS",
-      "bytes": 7344598,
-      "percent": 6.14
+      "bytes": 7379059,
+      "percent": 6.16
     },
     {
       "name": "TypeScript",
-      "bytes": 3178911,
+      "bytes": 3180973,
       "percent": 2.66
     },
     {
@@ -57,6 +57,11 @@
       "percent": 0.12
     },
     {
+      "name": "Swift",
+      "bytes": 134219,
+      "percent": 0.11
+    },
+    {
       "name": "Python",
       "bytes": 108170,
       "percent": 0.09
@@ -69,11 +74,6 @@
     {
       "name": "Processing",
       "bytes": 64858,
-      "percent": 0.05
-    },
-    {
-      "name": "Swift",
-      "bytes": 54653,
       "percent": 0.05
     },
     {
@@ -176,17 +176,17 @@
     {
       "name": "Backend",
       "bytes": 58855636,
-      "percent": 49.22
+      "percent": 49.16
     },
     {
       "name": "Frontend",
-      "bytes": 50007781,
-      "percent": 41.82
+      "bytes": 50095028,
+      "percent": 41.84
     },
     {
       "name": "Data / ML",
       "bytes": 10188509,
-      "percent": 8.52
+      "percent": 8.51
     },
     {
       "name": "Research / Docs",
@@ -195,8 +195,8 @@
     },
     {
       "name": "Mobile",
-      "bytes": 135136,
-      "percent": 0.11
+      "bytes": 214702,
+      "percent": 0.18
     },
     {
       "name": "Creative",
@@ -244,15 +244,15 @@
     "13": 24,
     "14": 41,
     "15": 49,
-    "16": 46,
-    "17": 41,
+    "16": 49,
+    "17": 38,
     "18": 36,
     "19": 7,
-    "20": 23,
-    "21": 47,
-    "22": 54,
-    "23": 78
+    "20": 22,
+    "21": 49,
+    "22": 61,
+    "23": 80
   },
-  "skillicons": "https://skillicons.dev/icons?i=php,js,css,ts,html,sass,vue,cs,java,py,dart,swift,astro,svelte,r,cpp,go,docker,c,kotlin,bash&perline=12",
+  "skillicons": "https://skillicons.dev/icons?i=php,js,css,ts,html,sass,vue,cs,java,swift,py,dart,astro,svelte,r,cpp,go,docker,c,kotlin,bash&perline=12",
   "note": "YAML/GitHub Actions often under-counted by the languages API"
 }
