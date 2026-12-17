@@ -5,29 +5,29 @@
 <rect x="18" y="18" width="384" height="384" fill="#101018"/>
 <text x="32" y="44" fill="#E8E0D0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="700">じかんたい</text>
 <text x="388" y="44" text-anchor="end" fill="#2DE2E6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">JST COMMIT RING</text>
-<path d="M210.00,132.00 L210.00,95.85 A124.15,124.15 0 0 1 242.13,100.08 L232.78,135.00 A88.00,88.00 0 0 0 210.00,132.00 Z" fill="#FF2D95" fill-opacity="0.62" stroke="#07070C" stroke-width="1"/>
+<path d="M210.00,132.00 L210.00,96.71 A123.29,123.29 0 0 1 241.91,100.92 L232.78,135.00 A88.00,88.00 0 0 0 210.00,132.00 Z" fill="#FF2D95" fill-opacity="0.61" stroke="#07070C" stroke-width="1"/>
 <path d="M232.78,135.00 L240.28,106.99 A117.00,117.00 0 0 1 268.50,118.68 L254.00,143.79 A88.00,88.00 0 0 0 232.78,135.00 Z" fill="#FF2D95" fill-opacity="0.51" stroke="#07070C" stroke-width="1"/>
-<path d="M254.00,143.79 L266.57,122.01 A113.15,113.15 0 0 1 290.01,139.99 L272.23,157.77 A88.00,88.00 0 0 0 254.00,143.79 Z" fill="#FF2D95" fill-opacity="0.46" stroke="#07070C" stroke-width="1"/>
-<path d="M272.23,157.77 L286.51,143.49 A108.20,108.20 0 0 1 303.70,165.90 L286.21,176.00 A88.00,88.00 0 0 0 272.23,157.77 Z" fill="#FF2D95" fill-opacity="0.38" stroke="#07070C" stroke-width="1"/>
-<path d="M286.21,176.00 L302.28,166.72 A106.55,106.55 0 0 1 312.92,192.42 L295.00,197.22 A88.00,88.00 0 0 0 286.21,176.00 Z" fill="#FF2D95" fill-opacity="0.36" stroke="#07070C" stroke-width="1"/>
+<path d="M254.00,143.79 L266.40,122.30 A112.81,112.81 0 0 1 289.77,140.23 L272.23,157.77 A88.00,88.00 0 0 0 254.00,143.79 Z" fill="#FF2D95" fill-opacity="0.45" stroke="#07070C" stroke-width="1"/>
+<path d="M272.23,157.77 L286.43,143.57 A108.10,108.10 0 0 1 303.61,165.95 L286.21,176.00 A88.00,88.00 0 0 0 272.23,157.77 Z" fill="#FF2D95" fill-opacity="0.38" stroke="#07070C" stroke-width="1"/>
+<path d="M286.21,176.00 L302.25,166.74 A106.52,106.52 0 0 1 312.89,192.43 L295.00,197.22 A88.00,88.00 0 0 0 286.21,176.00 Z" fill="#FF2D95" fill-opacity="0.36" stroke="#07070C" stroke-width="1"/>
 <path d="M295.00,197.22 L312.39,192.57 A106.00,106.00 0 0 1 316.00,220.00 L298.00,220.00 A88.00,88.00 0 0 0 295.00,197.22 Z" fill="#22222C" fill-opacity="0.55" stroke="#07070C" stroke-width="1"/>
 <path d="M298.00,220.00 L316.00,220.00 A106.00,106.00 0 0 1 312.39,247.43 L295.00,242.78 A88.00,88.00 0 0 0 298.00,220.00 Z" fill="#22222C" fill-opacity="0.55" stroke="#07070C" stroke-width="1"/>
-<path d="M295.00,242.78 L313.45,247.72 A107.10,107.10 0 0 1 302.75,273.55 L286.21,264.00 A88.00,88.00 0 0 0 295.00,242.78 Z" fill="#2DE2E6" fill-opacity="0.37" stroke="#07070C" stroke-width="1"/>
-<path d="M286.21,264.00 L303.23,273.82 A107.65,107.65 0 0 1 286.12,296.12 L272.23,282.23 A88.00,88.00 0 0 0 286.21,264.00 Z" fill="#2DE2E6" fill-opacity="0.37" stroke="#07070C" stroke-width="1"/>
-<path d="M272.23,282.23 L288.45,298.45 A110.95,110.95 0 0 1 265.47,316.09 L254.00,296.21 A88.00,88.00 0 0 0 272.23,282.23 Z" fill="#2DE2E6" fill-opacity="0.42" stroke="#07070C" stroke-width="1"/>
-<path d="M254.00,296.21 L264.92,315.13 A109.85,109.85 0 0 1 238.43,326.11 L232.78,305.00 A88.00,88.00 0 0 0 254.00,296.21 Z" fill="#2DE2E6" fill-opacity="0.41" stroke="#07070C" stroke-width="1"/>
-<path d="M232.78,305.00 L240.99,335.67 A119.75,119.75 0 0 1 210.00,339.75 L210.00,308.00 A88.00,88.00 0 0 0 232.78,305.00 Z" fill="#2DE2E6" fill-opacity="0.55" stroke="#07070C" stroke-width="1"/>
-<path d="M210.00,308.00 L210.00,330.95 A110.95,110.95 0 0 1 181.28,327.17 L187.22,305.00 A88.00,88.00 0 0 0 210.00,308.00 Z" fill="#2DE2E6" fill-opacity="0.42" stroke="#07070C" stroke-width="1"/>
-<path d="M187.22,305.00 L179.15,335.14 A119.20,119.20 0 0 1 150.40,323.23 L166.00,296.21 A88.00,88.00 0 0 0 187.22,305.00 Z" fill="#2DE2E6" fill-opacity="0.54" stroke="#07070C" stroke-width="1"/>
-<path d="M166.00,296.21 L145.72,331.33 A128.55,128.55 0 0 1 119.10,310.90 L147.77,282.23 A88.00,88.00 0 0 0 166.00,296.21 Z" fill="#2DE2E6" fill-opacity="0.68" stroke="#07070C" stroke-width="1"/>
-<path d="M147.77,282.23 L115.99,314.01 A132.95,132.95 0 0 1 94.86,286.48 L133.79,264.00 A88.00,88.00 0 0 0 147.77,282.23 Z" fill="#2DE2E6" fill-opacity="0.75" stroke="#07070C" stroke-width="1"/>
-<path d="M133.79,264.00 L94.86,286.48 A132.95,132.95 0 0 1 81.58,254.41 L125.00,242.78 A88.00,88.00 0 0 0 133.79,264.00 Z" fill="#2DE2E6" fill-opacity="0.75" stroke="#07070C" stroke-width="1"/>
-<path d="M125.00,242.78 L87.42,252.84 A126.90,126.90 0 0 1 83.10,220.00 L122.00,220.00 A88.00,88.00 0 0 0 125.00,242.78 Z" fill="#2DE2E6" fill-opacity="0.66" stroke="#07070C" stroke-width="1"/>
-<path d="M122.00,220.00 L84.20,220.00 A125.80,125.80 0 0 1 88.49,187.44 L125.00,197.22 A88.00,88.00 0 0 0 122.00,220.00 Z" fill="#2DE2E6" fill-opacity="0.64" stroke="#07070C" stroke-width="1"/>
-<path d="M125.00,197.22 L103.89,191.57 A109.85,109.85 0 0 1 114.87,165.07 L133.79,176.00 A88.00,88.00 0 0 0 125.00,197.22 Z" fill="#2DE2E6" fill-opacity="0.41" stroke="#07070C" stroke-width="1"/>
-<path d="M133.79,176.00 L107.72,160.95 A118.10,118.10 0 0 1 126.49,136.49 L147.77,157.77 A88.00,88.00 0 0 0 133.79,176.00 Z" fill="#2DE2E6" fill-opacity="0.53" stroke="#07070C" stroke-width="1"/>
-<path d="M147.77,157.77 L115.99,125.99 A132.95,132.95 0 0 1 143.52,104.86 L166.00,143.79 A88.00,88.00 0 0 0 147.77,157.77 Z" fill="#2DE2E6" fill-opacity="0.75" stroke="#07070C" stroke-width="1"/>
-<path d="M166.00,143.79 L140.22,99.15 A139.55,139.55 0 0 1 173.88,85.21 L187.22,135.00 A88.00,88.00 0 0 0 166.00,143.79 Z" fill="#FF2D95" fill-opacity="0.85" stroke="#07070C" stroke-width="1"/>
+<path d="M295.00,242.78 L313.40,247.71 A107.05,107.05 0 0 1 302.71,273.52 L286.21,264.00 A88.00,88.00 0 0 0 295.00,242.78 Z" fill="#2DE2E6" fill-opacity="0.37" stroke="#07070C" stroke-width="1"/>
+<path d="M286.21,264.00 L303.16,273.79 A107.57,107.57 0 0 1 286.06,296.06 L272.23,282.23 A88.00,88.00 0 0 0 286.21,264.00 Z" fill="#2DE2E6" fill-opacity="0.37" stroke="#07070C" stroke-width="1"/>
+<path d="M272.23,282.23 L288.29,298.29 A110.71,110.71 0 0 1 265.36,315.88 L254.00,296.21 A88.00,88.00 0 0 0 272.23,282.23 Z" fill="#2DE2E6" fill-opacity="0.42" stroke="#07070C" stroke-width="1"/>
+<path d="M254.00,296.21 L264.83,314.97 A109.67,109.67 0 0 1 238.38,325.93 L232.78,305.00 A88.00,88.00 0 0 0 254.00,296.21 Z" fill="#2DE2E6" fill-opacity="0.40" stroke="#07070C" stroke-width="1"/>
+<path d="M232.78,305.00 L240.82,335.04 A119.10,119.10 0 0 1 210.00,339.10 L210.00,308.00 A88.00,88.00 0 0 0 232.78,305.00 Z" fill="#2DE2E6" fill-opacity="0.54" stroke="#07070C" stroke-width="1"/>
+<path d="M210.00,308.00 L210.00,330.71 A110.71,110.71 0 0 1 181.35,326.94 L187.22,305.00 A88.00,88.00 0 0 0 210.00,308.00 Z" fill="#2DE2E6" fill-opacity="0.42" stroke="#07070C" stroke-width="1"/>
+<path d="M187.22,305.00 L179.31,334.53 A118.57,118.57 0 0 1 150.71,322.69 L166.00,296.21 A88.00,88.00 0 0 0 187.22,305.00 Z" fill="#2DE2E6" fill-opacity="0.54" stroke="#07070C" stroke-width="1"/>
+<path d="M166.00,296.21 L146.26,330.40 A127.48,127.48 0 0 1 119.86,310.14 L147.77,282.23 A88.00,88.00 0 0 0 166.00,296.21 Z" fill="#2DE2E6" fill-opacity="0.67" stroke="#07070C" stroke-width="1"/>
+<path d="M147.77,282.23 L116.90,313.10 A131.67,131.67 0 0 1 95.97,285.83 L133.79,264.00 A88.00,88.00 0 0 0 147.77,282.23 Z" fill="#2DE2E6" fill-opacity="0.73" stroke="#07070C" stroke-width="1"/>
+<path d="M133.79,264.00 L95.97,285.83 A131.67,131.67 0 0 1 82.82,254.08 L125.00,242.78 A88.00,88.00 0 0 0 133.79,264.00 Z" fill="#2DE2E6" fill-opacity="0.73" stroke="#07070C" stroke-width="1"/>
+<path d="M125.00,242.78 L88.39,252.59 A125.90,125.90 0 0 1 84.10,220.00 L122.00,220.00 A88.00,88.00 0 0 0 125.00,242.78 Z" fill="#2DE2E6" fill-opacity="0.64" stroke="#07070C" stroke-width="1"/>
+<path d="M122.00,220.00 L85.14,220.00 A124.86,124.86 0 0 1 89.40,187.68 L125.00,197.22 A88.00,88.00 0 0 0 122.00,220.00 Z" fill="#2DE2E6" fill-opacity="0.63" stroke="#07070C" stroke-width="1"/>
+<path d="M125.00,197.22 L104.07,191.62 A109.67,109.67 0 0 1 115.03,165.17 L133.79,176.00 A88.00,88.00 0 0 0 125.00,197.22 Z" fill="#2DE2E6" fill-opacity="0.40" stroke="#07070C" stroke-width="1"/>
+<path d="M133.79,176.00 L108.22,161.24 A117.52,117.52 0 0 1 126.90,136.90 L147.77,157.77 A88.00,88.00 0 0 0 133.79,176.00 Z" fill="#2DE2E6" fill-opacity="0.52" stroke="#07070C" stroke-width="1"/>
+<path d="M147.77,157.77 L116.90,126.90 A131.67,131.67 0 0 1 144.17,105.97 L166.00,143.79 A88.00,88.00 0 0 0 147.77,157.77 Z" fill="#2DE2E6" fill-opacity="0.73" stroke="#07070C" stroke-width="1"/>
+<path d="M166.00,143.79 L140.50,99.62 A139.00,139.00 0 0 1 174.02,85.74 L187.22,135.00 A88.00,88.00 0 0 0 166.00,143.79 Z" fill="#FF2D95" fill-opacity="0.84" stroke="#07070C" stroke-width="1"/>
 <path d="M187.22,135.00 L171.18,75.11 A150.00,150.00 0 0 1 210.00,70.00 L210.00,132.00 A88.00,88.00 0 0 0 187.22,135.00 Z" fill="#FF2D95" fill-opacity="1.00" stroke="#07070C" stroke-width="1"/>
 <text x="210.0" y="56.0" text-anchor="middle" fill="#9A93A5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">0</text>
 <text x="378.0" y="224.0" text-anchor="middle" fill="#9A93A5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">6</text>
@@ -36,6 +36,6 @@
 <circle cx="210" cy="220" r="82" fill="#0B0B12" stroke="#E8E0D0" stroke-width="2"/>
 <text x="210" y="202" text-anchor="middle" fill="#FF2D95" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">さいこう</text>
 <text x="210" y="226" text-anchor="middle" fill="#F4F0F7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="28" font-weight="700">23:00</text>
-<text x="210" y="248" text-anchor="middle" fill="#2DE2E6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">80 commits</text>
-<text x="210" y="266" text-anchor="middle" fill="#E8E0D0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">よる 36%</text>
+<text x="210" y="248" text-anchor="middle" fill="#2DE2E6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">84 commits</text>
+<text x="210" y="266" text-anchor="middle" fill="#E8E0D0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">よる 37%</text>
 </svg>
