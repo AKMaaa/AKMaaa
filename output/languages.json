@@ -4,12 +4,12 @@
     {
       "name": "PHP",
       "bytes": 58398236,
-      "percent": 48.75
+      "percent": 48.74
     },
     {
       "name": "JavaScript",
       "bytes": 37255142,
-      "percent": 31.1
+      "percent": 31.09
     },
     {
       "name": "Jupyter Notebook",
@@ -24,7 +24,7 @@
     {
       "name": "TypeScript",
       "bytes": 3180973,
-      "percent": 2.66
+      "percent": 2.65
     },
     {
       "name": "HTML",
@@ -53,8 +53,8 @@
     },
     {
       "name": "Swift",
-      "bytes": 143253,
-      "percent": 0.12
+      "bytes": 156503,
+      "percent": 0.13
     },
     {
       "name": "Java",
@@ -176,7 +176,7 @@
     {
       "name": "Backend",
       "bytes": 58855636,
-      "percent": 49.13
+      "percent": 49.12
     },
     {
       "name": "Frontend",
@@ -195,8 +195,8 @@
     },
     {
       "name": "Mobile",
-      "bytes": 223736,
-      "percent": 0.19
+      "bytes": 236986,
+      "percent": 0.2
     },
     {
       "name": "Creative",
@@ -249,7 +249,7 @@
     "18": 36,
     "19": 7,
     "20": 22,
-    "21": 49,
+    "21": 51,
     "22": 63,
     "23": 84
   },
