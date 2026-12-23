@@ -6,7 +6,7 @@
 <text x="32" y="44" fill="#E8E0D0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="700">じかんたい</text>
 <text x="388" y="44" text-anchor="end" fill="#2DE2E6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">JST COMMIT RING</text>
 <path d="M210.00,132.00 L210.00,96.71 A123.29,123.29 0 0 1 241.91,100.92 L232.78,135.00 A88.00,88.00 0 0 0 210.00,132.00 Z" fill="#FF2D95" fill-opacity="0.61" stroke="#07070C" stroke-width="1"/>
-<path d="M232.78,135.00 L240.28,106.99 A117.00,117.00 0 0 1 268.50,118.68 L254.00,143.79 A88.00,88.00 0 0 0 232.78,135.00 Z" fill="#FF2D95" fill-opacity="0.51" stroke="#07070C" stroke-width="1"/>
+<path d="M232.78,135.00 L240.69,105.47 A118.57,118.57 0 0 1 269.29,117.31 L254.00,143.79 A88.00,88.00 0 0 0 232.78,135.00 Z" fill="#FF2D95" fill-opacity="0.54" stroke="#07070C" stroke-width="1"/>
 <path d="M254.00,143.79 L266.40,122.30 A112.81,112.81 0 0 1 289.77,140.23 L272.23,157.77 A88.00,88.00 0 0 0 254.00,143.79 Z" fill="#FF2D95" fill-opacity="0.45" stroke="#07070C" stroke-width="1"/>
 <path d="M272.23,157.77 L286.43,143.57 A108.10,108.10 0 0 1 303.61,165.95 L286.21,176.00 A88.00,88.00 0 0 0 272.23,157.77 Z" fill="#FF2D95" fill-opacity="0.38" stroke="#07070C" stroke-width="1"/>
 <path d="M286.21,176.00 L302.25,166.74 A106.52,106.52 0 0 1 312.89,192.43 L295.00,197.22 A88.00,88.00 0 0 0 286.21,176.00 Z" fill="#FF2D95" fill-opacity="0.36" stroke="#07070C" stroke-width="1"/>

@@ -4,7 +4,7 @@
     {
       "name": "PHP",
       "bytes": 58398236,
-      "percent": 48.74
+      "percent": 48.73
     },
     {
       "name": "JavaScript",
@@ -14,7 +14,7 @@
     {
       "name": "Jupyter Notebook",
       "bytes": 10154530,
-      "percent": 8.48
+      "percent": 8.47
     },
     {
       "name": "CSS",
@@ -53,8 +53,8 @@
     },
     {
       "name": "Swift",
-      "bytes": 156503,
-      "percent": 0.13
+      "bytes": 182239,
+      "percent": 0.15
     },
     {
       "name": "Java",
@@ -176,12 +176,12 @@
     {
       "name": "Backend",
       "bytes": 58855636,
-      "percent": 49.12
+      "percent": 49.11
     },
     {
       "name": "Frontend",
       "bytes": 50151895,
-      "percent": 41.86
+      "percent": 41.85
     },
     {
       "name": "Data / ML",
@@ -189,14 +189,14 @@
       "percent": 8.5
     },
     {
+      "name": "Mobile",
+      "bytes": 262722,
+      "percent": 0.22
+    },
+    {
       "name": "Research / Docs",
       "bytes": 257523,
       "percent": 0.21
-    },
-    {
-      "name": "Mobile",
-      "bytes": 236986,
-      "percent": 0.2
     },
     {
       "name": "Creative",
@@ -231,7 +231,7 @@
   },
   "commit_hours_jst": {
     "0": 33,
-    "1": 21,
+    "1": 24,
     "2": 13,
     "3": 4,
     "4": 1,
