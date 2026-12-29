@@ -4,12 +4,6 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  # microCMS の Webhook（GitHub Actions 連携）から起動。イベント名は microcms-update
-  repository_dispatch:
-    types: [microcms-update]
-  # Webhook が未設定・失敗でも news が古いままにならないための保険（3時間ごと）
-  schedule:
-    - cron: "17 */3 * * *"
 
 permissions:
   actions: write
