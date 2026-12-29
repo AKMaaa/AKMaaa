@@ -1,0 +1,258 @@
+{
+  "username": "AKMaaa",
+  "languages": [
+    {
+      "name": "PHP",
+      "bytes": 58398236,
+      "percent": 48.72
+    },
+    {
+      "name": "JavaScript",
+      "bytes": 37258120,
+      "percent": 31.08
+    },
+    {
+      "name": "Jupyter Notebook",
+      "bytes": 10154530,
+      "percent": 8.47
+    },
+    {
+      "name": "CSS",
+      "bytes": 7393010,
+      "percent": 6.17
+    },
+    {
+      "name": "TypeScript",
+      "bytes": 3240105,
+      "percent": 2.7
+    },
+    {
+      "name": "HTML",
+      "bytes": 1114003,
+      "percent": 0.93
+    },
+    {
+      "name": "SCSS",
+      "bytes": 698925,
+      "percent": 0.58
+    },
+    {
+      "name": "Vue",
+      "bytes": 388448,
+      "percent": 0.32
+    },
+    {
+      "name": "TeX",
+      "bytes": 257523,
+      "percent": 0.21
+    },
+    {
+      "name": "C#",
+      "bytes": 185093,
+      "percent": 0.15
+    },
+    {
+      "name": "Swift",
+      "bytes": 156503,
+      "percent": 0.13
+    },
+    {
+      "name": "Java",
+      "bytes": 137855,
+      "percent": 0.11
+    },
+    {
+      "name": "Python",
+      "bytes": 108170,
+      "percent": 0.09
+    },
+    {
+      "name": "Dart",
+      "bytes": 79286,
+      "percent": 0.07
+    },
+    {
+      "name": "Processing",
+      "bytes": 64858,
+      "percent": 0.05
+    },
+    {
+      "name": "Astro",
+      "bytes": 42118,
+      "percent": 0.04
+    },
+    {
+      "name": "Svelte",
+      "bytes": 40765,
+      "percent": 0.03
+    },
+    {
+      "name": "R",
+      "bytes": 31332,
+      "percent": 0.03
+    },
+    {
+      "name": "C++",
+      "bytes": 29616,
+      "percent": 0.02
+    },
+    {
+      "name": "CMake",
+      "bytes": 19619,
+      "percent": 0.02
+    },
+    {
+      "name": "Go",
+      "bytes": 18268,
+      "percent": 0.02
+    },
+    {
+      "name": "MDX",
+      "bytes": 18231,
+      "percent": 0.02
+    },
+    {
+      "name": "Handlebars",
+      "bytes": 17334,
+      "percent": 0.01
+    },
+    {
+      "name": "Hack",
+      "bytes": 7222,
+      "percent": 0.01
+    },
+    {
+      "name": "Stylus",
+      "bytes": 3512,
+      "percent": 0.0
+    },
+    {
+      "name": "PLpgSQL",
+      "bytes": 2647,
+      "percent": 0.0
+    },
+    {
+      "name": "Dockerfile",
+      "bytes": 2333,
+      "percent": 0.0
+    },
+    {
+      "name": "ShaderLab",
+      "bytes": 1637,
+      "percent": 0.0
+    },
+    {
+      "name": "C",
+      "bytes": 1425,
+      "percent": 0.0
+    },
+    {
+      "name": "Kotlin",
+      "bytes": 1159,
+      "percent": 0.0
+    },
+    {
+      "name": "Shell",
+      "bytes": 1044,
+      "percent": 0.0
+    },
+    {
+      "name": "Perl",
+      "bytes": 792,
+      "percent": 0.0
+    },
+    {
+      "name": "Prolog",
+      "bytes": 613,
+      "percent": 0.0
+    },
+    {
+      "name": "Objective-C",
+      "bytes": 38,
+      "percent": 0.0
+    }
+  ],
+  "domains": [
+    {
+      "name": "Backend",
+      "bytes": 58855636,
+      "percent": 49.1
+    },
+    {
+      "name": "Frontend",
+      "bytes": 50214571,
+      "percent": 41.89
+    },
+    {
+      "name": "Data / ML",
+      "bytes": 10188509,
+      "percent": 8.5
+    },
+    {
+      "name": "Research / Docs",
+      "bytes": 257523,
+      "percent": 0.21
+    },
+    {
+      "name": "Mobile",
+      "bytes": 236986,
+      "percent": 0.2
+    },
+    {
+      "name": "Creative",
+      "bytes": 64858,
+      "percent": 0.05
+    },
+    {
+      "name": "Systems",
+      "bytes": 31041,
+      "percent": 0.03
+    },
+    {
+      "name": "CI / DevOps",
+      "bytes": 22996,
+      "percent": 0.02
+    },
+    {
+      "name": "Other",
+      "bytes": 2250,
+      "percent": 0.0
+    }
+  ],
+  "ai_toolkit": {
+    "Gemini": {
+      "repos": 2,
+      "hits": 2
+    },
+    "OpenAI": {
+      "repos": 2,
+      "hits": 2
+    }
+  },
+  "commit_hours_jst": {
+    "0": 31,
+    "1": 26,
+    "2": 13,
+    "3": 4,
+    "4": 1,
+    "7": 2,
+    "8": 3,
+    "9": 9,
+    "10": 7,
+    "11": 25,
+    "12": 11,
+    "13": 24,
+    "14": 43,
+    "15": 47,
+    "16": 54,
+    "17": 37,
+    "18": 36,
+    "19": 7,
+    "20": 18,
+    "21": 52,
+    "22": 62,
+    "23": 84
+  },
+  "skillicons": "https://skillicons.dev/icons?i=php,js,css,ts,html,sass,vue,cs,swift,java,py,dart,astro,svelte,r,cpp,go,docker,c,kotlin,bash&perline=12",
+  "note": "YAML/GitHub Actions often under-counted by the languages API"
+}

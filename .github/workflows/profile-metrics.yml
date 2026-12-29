@@ -8,7 +8,7 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/profile-metrics.yml"
-      - ".github/scripts/**"
+      - "tools/profile-gen/**"
 
 concurrency:
   group: profile-metrics
@@ -25,35 +25,22 @@ jobs:
           fetch-depth: 0
           token: ${{ secrets.PERSONAL_ACCESS_TOKEN }}
 
-      - name: Language spectrum (all langs, private + org)
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: tools/profile-gen/go.mod
+          cache: false # 外部依存なし
+
+      - name: Build and test profile-gen
+        working-directory: tools/profile-gen
+        run: |
+          go test ./...
+          go build -o "$RUNNER_TEMP/profile-gen" .
+
+      - name: Language / domain / AI / commit-hour visuals (all langs, private + org)
         env:
           GITHUB_TOKEN: ${{ secrets.PERSONAL_ACCESS_TOKEN }}
           USERNAME: ${{ github.repository_owner }}
-          OUT_DIR: output
-        run: python3 .github/scripts/generate-languages.py
-
-      - name: Sync skillicons line in README
-        run: |
-          URL=$(tr -d '\n' < output/skillicons.url || true)
-          if [ -n "$URL" ]; then
-            python3 - <<'PY'
-          from pathlib import Path
-          readme = Path("README.md")
-          text = readme.read_text(encoding="utf-8")
-          url = Path("output/skillicons.url").read_text(encoding="utf-8").strip()
-          start = "<!-- SKILLICONS:START -->"
-          end = "<!-- SKILLICONS:END -->"
-          block = f'{start}\n<p align="center">\n  <img src="{url}" alt="Skill icons" />\n</p>\n{end}'
-          if start in text and end in text:
-              before, rest = text.split(start, 1)
-              _, after = rest.split(end, 1)
-              text = before + block + after
-          else:
-              raise SystemExit("README markers missing")
-          readme.write_text(text, encoding="utf-8")
-          print("skillicons synced")
-          PY
-          fi
+        run: '"$RUNNER_TEMP/profile-gen" -out output -readme README.md'
 
       - name: 3D contribution grass
         uses: yoshi389111/github-profile-3d-contrib@0.7.1
