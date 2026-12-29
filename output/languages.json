@@ -230,7 +230,7 @@
     }
   },
   "commit_hours_jst": {
-    "0": 31,
+    "0": 34,
     "1": 26,
     "2": 13,
     "3": 4,
@@ -240,7 +240,7 @@
     "9": 9,
     "10": 7,
     "11": 25,
-    "12": 11,
+    "12": 10,
     "13": 24,
     "14": 43,
     "15": 47,
@@ -248,9 +248,9 @@
     "17": 37,
     "18": 36,
     "19": 7,
-    "20": 18,
+    "20": 17,
     "21": 52,
-    "22": 62,
+    "22": 61,
     "23": 84
   },
   "skillicons": "https://skillicons.dev/icons?i=php,js,css,ts,html,sass,vue,cs,swift,java,py,dart,astro,svelte,r,cpp,go,docker,c,kotlin,bash&perline=12",
