@@ -4,12 +4,12 @@
     {
       "name": "PHP",
       "bytes": 58398236,
-      "percent": 48.72
+      "percent": 48.7
     },
     {
       "name": "JavaScript",
       "bytes": 37258120,
-      "percent": 31.08
+      "percent": 31.07
     },
     {
       "name": "Jupyter Notebook",
@@ -77,6 +77,11 @@
       "percent": 0.05
     },
     {
+      "name": "Go",
+      "bytes": 58398,
+      "percent": 0.05
+    },
+    {
       "name": "Astro",
       "bytes": 42118,
       "percent": 0.04
@@ -99,11 +104,6 @@
     {
       "name": "CMake",
       "bytes": 19619,
-      "percent": 0.02
-    },
-    {
-      "name": "Go",
-      "bytes": 18268,
       "percent": 0.02
     },
     {
@@ -175,13 +175,13 @@
   "domains": [
     {
       "name": "Backend",
-      "bytes": 58855636,
-      "percent": 49.1
+      "bytes": 58895766,
+      "percent": 49.11
     },
     {
       "name": "Frontend",
       "bytes": 50214571,
-      "percent": 41.89
+      "percent": 41.88
     },
     {
       "name": "Data / ML",
@@ -253,6 +253,6 @@
     "22": 61,
     "23": 84
   },
-  "skillicons": "https://skillicons.dev/icons?i=php,js,css,ts,html,sass,vue,cs,swift,java,py,dart,astro,svelte,r,cpp,go,docker,c,kotlin,bash&perline=12",
+  "skillicons": "https://skillicons.dev/icons?i=php,js,css,ts,html,sass,vue,cs,swift,java,py,dart,go,astro,svelte,r,cpp,docker,c,kotlin,bash&perline=12",
   "note": "YAML/GitHub Actions often under-counted by the languages API"
 }
