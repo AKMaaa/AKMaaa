@@ -26,8 +26,6 @@
 
 ![typing](https://readme-typing-svg.demolab.com?font=Press+Start+2P&weight=400&size=14&duration=3500&pause=900&color=2DE2E6&center=true&vCenter=true&multiline=true&repeat=true&width=760&height=70&lines=QUEST%3A+Agent+Design+%C3%97+Education;BUILDING+discussion+agents+%26+AI+literacy)
 
-<img src="./data/agent-playbook.svg" alt="Agent Playbook: Learner to Agent to Outcome" width="100%" />
-
 ```mermaid
 %%{init: {
   "theme": "dark",
@@ -72,12 +70,6 @@ flowchart LR
   class OUT1,OUT2,OUT3 out
   class IMPACT impact
 ```
-
-<p>
-  <img src="https://img.shields.io/badge/STATUS-building_discussion_agents-FF2D95?style=for-the-badge" alt="status" />
-  <img src="https://img.shields.io/badge/MODE-AI_literacy_×_UX-2DE2E6?style=for-the-badge" alt="mode" />
-  <img src="https://img.shields.io/badge/PARTY-full--stack_+_research-E8E0D0?style=for-the-badge" alt="party" />
-</p>
 
 <img src="./data/rpg/pixel-divider.svg" width="100%" alt="" />
 
