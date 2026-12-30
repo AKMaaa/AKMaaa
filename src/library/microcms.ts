@@ -28,6 +28,8 @@ export type Research = {
 	author?: string;
 	summary?: string;
 	link?: string;
+	image?: NewsImage;
+	images?: NewsImage[];
 };
 
 export type Work = {
@@ -253,6 +255,8 @@ export const getResearch = async (
 		abstract?: string;
 		link?: string;
 		url?: string;
+		image?: MicroCMSImageRaw;
+		images?: MicroCMSImageRaw[];
 	};
 
 	const normalize = (item: ResearchRaw, fallbackId = 'research'): Research => ({
@@ -264,6 +268,10 @@ export const getResearch = async (
 		author: item.author,
 		summary: item.summary || item.abstract,
 		link: item.link || item.url,
+		image: toImage(item.image),
+		images: (item.images ?? [])
+			.map((image) => toImage(image))
+			.filter((image): image is NewsImage => Boolean(image)),
 	});
 
 	try {
@@ -302,6 +310,13 @@ export const getResearch = async (
 			return [];
 		}
 	}
+};
+
+export const getResearchDetail = async (
+	contentId: string,
+): Promise<Research | null> => {
+	const items = await getResearch();
+	return items.find((item) => item.id === contentId) ?? null;
 };
 
 export const getWorks = (queries: MicroCMSQueries = {}) =>

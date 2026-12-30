@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { formatDate } from '../library/format';
 import { getResearch } from '../library/microcms';
+import { withBase } from '../library/paths';
 
 const items = await getResearch();
 const researchmapUrl = 'https://researchmap.jp/akira-maeda';
@@ -21,34 +22,36 @@ const researchmapUrl = 'https://researchmap.jp/akira-maeda';
 
 	{
 		items.length === 0 ? (
-			<p class="empty">投稿がまだありません（microCMS の research API を作成するとここに表示されます）</p>
+			<p class="empty">投稿がまだありません</p>
 		) : (
-			<ul class="entry-list">
-				{items.map((item) => {
-					const sub = [item.venue, item.role, item.author]
-						.filter(Boolean)
-						.join(' / ');
-
-					return (
-						<li class="entry">
-							<p class="entry-meta">
-								{item.date ? (
-									<time datetime={item.date}>{formatDate(item.date)}</time>
-								) : null}
-							</p>
-							<h2 class="entry-title">{item.title}</h2>
-							{sub && <p class="entry-sub">{sub}</p>}
-							{item.summary && <div class="entry-body" set:html={item.summary} />}
-							{item.link && (
-								<p class="entry-links">
-									<a href={item.link} target="_blank" rel="noopener noreferrer">
-										関連リンク
-									</a>
-								</p>
+			<ul class="research-grid">
+				{items.map((item) => (
+					<li>
+						<a class="research-card" href={withBase(`/research/${item.id}/`)}>
+							<span class="research-cover">
+								{item.image ? (
+									<img
+										src={`${item.image.url}?w=480`}
+										alt=""
+										width={item.image.width ?? 900}
+										height={item.image.height ?? 600}
+										loading="lazy"
+										decoding="async"
+									/>
+								) : (
+									<span class="research-cover-placeholder" aria-hidden="true" />
+								)}
+							</span>
+							<span class="research-card-title">{item.title}</span>
+							{item.author && <span class="research-card-author">{item.author}</span>}
+							{item.date && (
+								<time class="research-card-date" datetime={item.date}>
+									{formatDate(item.date)}
+								</time>
 							)}
-						</li>
-					);
-				})}
+						</a>
+					</li>
+				))}
 			</ul>
 		)
 	}

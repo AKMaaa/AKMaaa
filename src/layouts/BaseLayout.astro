@@ -557,10 +557,15 @@ const nav = [
 		border-bottom: 1px solid var(--line);
 	}
 
+	.news-index > li[hidden] {
+		display: none;
+	}
+
 	.news-index-item {
 		display: grid;
-		grid-template-columns: 1fr;
-		gap: 0.15rem;
+		grid-template-columns: auto 1fr;
+		column-gap: 0.85rem;
+		row-gap: 0.15rem;
 		padding: 0.85rem 0.15rem;
 		color: inherit;
 		align-items: baseline;
@@ -575,7 +580,21 @@ const nav = [
 		line-height: 1.4;
 	}
 
+	.news-index-category {
+		font-family: var(--font-serif);
+		font-size: 0.72rem;
+		font-weight: 400;
+		letter-spacing: 0.04em;
+		color: var(--muted);
+		line-height: 1.4;
+	}
+
+	.news-index-category:empty {
+		display: none;
+	}
+
 	.news-index-title {
+		grid-column: 1 / -1;
 		font-family: var(--font-serif);
 		font-size: 0.9rem;
 		font-weight: 400;
@@ -594,7 +613,8 @@ const nav = [
 		text-decoration-color: currentColor;
 	}
 
-	.news-index-item:hover .news-index-date {
+	.news-index-item:hover .news-index-date,
+	.news-index-item:hover .news-index-category {
 		color: var(--text-secondary);
 	}
 
@@ -1109,6 +1129,115 @@ const nav = [
 		font-style: italic;
 	}
 
+	.research-grid {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 1.35rem 0.85rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.research-card {
+		display: flex;
+		flex-direction: column;
+		gap: 0.32rem;
+		color: inherit;
+	}
+
+	.research-cover,
+	.research-detail-cover {
+		display: block;
+		margin: 0;
+		overflow: hidden;
+		background: #f3f2f0;
+	}
+
+	.research-cover {
+		aspect-ratio: 1 / 1;
+	}
+
+	.research-cover img,
+	.research-detail-cover img,
+	.research-detail-gallery img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		background: #f3f2f0;
+	}
+
+	.research-cover-placeholder {
+		display: block;
+		width: 100%;
+		height: 100%;
+		background:
+			linear-gradient(180deg, rgba(255, 255, 255, 0.35), transparent 42%),
+			#f3f2f0;
+		border: 1px solid var(--line);
+	}
+
+	.research-detail-cover {
+		aspect-ratio: 16 / 10;
+		margin: 1.5rem 0 1.75rem;
+	}
+
+	.research-card-title {
+		font-family: var(--font-serif);
+		font-size: 0.8rem;
+		font-weight: 500;
+		line-height: 1.4;
+		letter-spacing: 0.01em;
+		color: var(--text);
+	}
+
+	.research-card:hover .research-card-title,
+	.research-card:focus-visible .research-card-title {
+		text-decoration: underline;
+		text-underline-offset: 0.18em;
+		text-decoration-thickness: 1px;
+	}
+
+	.research-card:focus-visible {
+		outline: 1px solid var(--focus);
+		outline-offset: 4px;
+	}
+
+	.research-card-author,
+	.research-detail-author {
+		font-family: var(--font-en);
+		font-size: 0.7rem;
+		font-weight: 300;
+		line-height: 1.45;
+		letter-spacing: 0.02em;
+		color: var(--text-secondary);
+	}
+
+	.research-detail-author {
+		margin: 0.7rem 0 0;
+		font-size: 0.86rem;
+		line-height: 1.55;
+	}
+
+	.research-card-date {
+		font-family: var(--font-en);
+		font-size: 0.66rem;
+		font-weight: 300;
+		letter-spacing: 0.03em;
+		color: var(--muted);
+	}
+
+	.research-summary {
+		white-space: pre-wrap;
+	}
+
+	.research-detail-gallery {
+		display: grid;
+		gap: 1rem;
+		margin: 1.75rem 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
 	.hobby-list .entry-title {
 		font-family: var(--font-en);
 		font-style: italic;
@@ -1242,9 +1371,13 @@ const nav = [
 		}
 
 		.news-index-item {
-			grid-template-columns: 7.5rem minmax(0, 1fr);
+			grid-template-columns: 7.5rem 7.5rem minmax(0, 1fr);
 			column-gap: 1.5rem;
 			padding: 0.85rem 0.25rem;
+		}
+
+		.news-index-category {
+			font-size: 0.74rem;
 		}
 
 		.news-index-date {
@@ -1252,6 +1385,7 @@ const nav = [
 		}
 
 		.news-index-title {
+			grid-column: auto;
 			font-size: 0.92rem;
 		}
 
@@ -1277,6 +1411,11 @@ const nav = [
 			grid-template-columns: 1fr 1fr;
 			gap: 2.75rem 2rem;
 			align-items: start;
+		}
+
+		.research-grid {
+			grid-template-columns: repeat(3, 1fr);
+			gap: 1.6rem 1rem;
 		}
 
 		.photo-item.is-featured {

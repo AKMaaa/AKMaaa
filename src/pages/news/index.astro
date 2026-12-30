@@ -8,6 +8,11 @@ const items = await getNews();
 const emptyMessage = hasMicroCMSCredentials()
 	? '投稿がまだありません'
 	: 'microCMS の認証情報が未設定です';
+
+// 新しい投稿から順に、出てきたカテゴリを並べる
+const categories = [
+	...new Set(items.map((item) => item.category).filter((name): name is string => Boolean(name))),
+];
 ---
 
 <BaseLayout
@@ -20,22 +25,74 @@ const emptyMessage = hasMicroCMSCredentials()
 		items.length === 0 ? (
 			<p class="empty">{emptyMessage}</p>
 		) : (
-			<ul class="news-index">
-				{items.map((item) => (
-					<li>
-						<a class="news-index-item" href={withBase(`/news/${item.id}/`)}>
-							<span class="news-index-date">
-								{item.date ? (
-									<time datetime={item.date}>{formatDate(item.date)}</time>
-								) : (
-									<span>—</span>
-								)}
-							</span>
-							<span class="news-index-title">{item.title}</span>
-						</a>
-					</li>
-				))}
-			</ul>
+			<>
+				{categories.length > 1 && (
+					<div class="filter-bar" role="group" aria-label="カテゴリで絞り込む" data-news-filter>
+						<button type="button" data-filter="all" aria-pressed="true">
+							すべて
+						</button>
+						{categories.map((name) => (
+							<button type="button" data-filter={name} aria-pressed="false">
+								{name}
+							</button>
+						))}
+					</div>
+				)}
+				<ul class="news-index" data-news-list>
+					{items.map((item) => (
+						<li data-category={item.category ?? ''}>
+							<a class="news-index-item" href={withBase(`/news/${item.id}/`)}>
+								<span class="news-index-date">
+									{item.date ? (
+										<time datetime={item.date}>{formatDate(item.date)}</time>
+									) : (
+										<span>—</span>
+									)}
+								</span>
+								<span class="news-index-category">{item.category ?? ''}</span>
+								<span class="news-index-title">{item.title}</span>
+							</a>
+						</li>
+					))}
+				</ul>
+				<p class="empty" hidden data-news-empty>
+					このカテゴリの投稿はまだありません
+				</p>
+			</>
 		)
 	}
 </BaseLayout>
+
+<script>
+	const buttons = document.querySelectorAll<HTMLButtonElement>('[data-news-filter] button');
+	const rows = document.querySelectorAll<HTMLElement>('[data-news-list] > li');
+	const empty = document.querySelector<HTMLElement>('[data-news-empty]');
+	const names = new Set([...buttons].map((button) => button.dataset.filter));
+
+	const apply = (filter: string, updateUrl: boolean) => {
+		buttons.forEach((button) =>
+			button.setAttribute('aria-pressed', button.dataset.filter === filter ? 'true' : 'false'),
+		);
+
+		let shown = 0;
+		rows.forEach((row) => {
+			const visible = filter === 'all' || row.dataset.category === filter;
+			row.hidden = !visible;
+			if (visible) shown += 1;
+		});
+		if (empty) empty.hidden = shown > 0;
+
+		if (!updateUrl) return;
+		const url = new URL(window.location.href);
+		if (filter === 'all') url.searchParams.delete('category');
+		else url.searchParams.set('category', filter);
+		history.replaceState(null, '', url);
+	};
+
+	buttons.forEach((button) => {
+		button.addEventListener('click', () => apply(button.dataset.filter ?? 'all', true));
+	});
+
+	const requested = new URLSearchParams(window.location.search).get('category');
+	if (requested && names.has(requested)) apply(requested, false);
+</script>

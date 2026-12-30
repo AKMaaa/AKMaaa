@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate } from '../../library/format';
+import { getResearch, getResearchDetail } from '../../library/microcms';
+import { withBase } from '../../library/paths';
+
+export async function getStaticPaths() {
+	const items = await getResearch();
+	return items.map((item) => ({
+		params: { id: item.id },
+	}));
+}
+
+const { id } = Astro.params;
+
+if (!id) {
+	return Astro.redirect(withBase('/research/'));
+}
+
+const item = await getResearchDetail(id);
+
+if (!item) {
+	return Astro.redirect(withBase('/research/'));
+}
+
+const gallery = item.images?.length ? item.images : [];
+---
+
+<BaseLayout
+	title={`${item.title} | research | Maeda Akira`}
+	description={item.title}
+	current="research"
+	pageLabel="research"
+>
+	<article class="article">
+		<header class="article-header">
+			<p class="entry-meta">
+				{
+					item.date ? (
+						<time datetime={item.date}>{formatDate(item.date)}</time>
+					) : null
+				}
+				{
+					item.venue ? (
+						<>
+							<span class="article-meta-sep" aria-hidden="true">
+								/
+							</span>
+							<span>{item.venue}</span>
+						</>
+					) : null
+				}
+			</p>
+			<h1 class="article-title">{item.title}</h1>
+			{item.author && <p class="research-detail-author">{item.author}</p>}
+		</header>
+
+		<figure class="research-detail-cover">
+			{
+				item.image ? (
+					<img
+						src={`${item.image.url}?w=1400`}
+						alt={item.image.alt || ''}
+						width={item.image.width ?? 1400}
+						height={item.image.height ?? 900}
+					/>
+				) : (
+					<span class="research-cover-placeholder" aria-hidden="true" />
+				)
+			}
+		</figure>
+
+		{item.summary && <div class="article-body research-summary">{item.summary}</div>}
+
+		{
+			gallery.length > 0 && (
+				<ul class="research-detail-gallery">
+					{gallery.map((image) => (
+						<li>
+							<img
+								src={`${image.url}?w=1200`}
+								alt={image.alt || ''}
+								width={image.width ?? 1200}
+								height={image.height ?? 800}
+								loading="lazy"
+								decoding="async"
+							/>
+						</li>
+					))}
+				</ul>
+			)
+		}
+
+		{
+			item.link && (
+				<p class="entry-links">
+					<a href={item.link} target="_blank" rel="noopener noreferrer">
+						論文を見る
+					</a>
+				</p>
+			)
+		}
+
+		<p class="article-back">
+			<a href={withBase('/research/')}>← research</a>
+		</p>
+	</article>
+</BaseLayout>

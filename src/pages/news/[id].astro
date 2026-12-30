@@ -108,7 +108,15 @@ const { newer, older } = await getNewsNeighbors(id);
 		</nav>
 
 		<p class="article-back">
-			<a href={withBase('/news/')}>← news</a>
+			<a
+				href={
+					item.category
+						? withBase(`/news/?category=${encodeURIComponent(item.category)}`)
+						: withBase('/news/')
+				}
+			>
+				← news
+			</a>
 		</p>
 	</article>
 </BaseLayout>
