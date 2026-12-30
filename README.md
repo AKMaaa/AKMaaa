@@ -26,51 +26,6 @@
 
 ![typing](https://readme-typing-svg.demolab.com?font=Press+Start+2P&weight=400&size=14&duration=3500&pause=900&color=2DE2E6&center=true&vCenter=true&multiline=true&repeat=true&width=760&height=70&lines=QUEST%3A+Agent+Design+%C3%97+Education;BUILDING+discussion+agents+%26+AI+literacy)
 
-```mermaid
-%%{init: {
-  "theme": "dark",
-  "themeVariables": {
-    "primaryColor": "#101018",
-    "primaryTextColor": "#E8E0D0",
-    "primaryBorderColor": "#FF2D95",
-    "lineColor": "#2DE2E6",
-    "secondaryColor": "#07070C",
-    "tertiaryColor": "#101018",
-    "fontFamily": "ui-monospace, monospace"
-  }
-}}%%
-flowchart LR
-  subgraph FOCUS["✦ FOCUS"]
-    AD["🎯 Agent Design"]
-    ED["📚 Education"]
-    EN["⚙️ Engineering"]
-    UX["✨ UX"]
-  end
-
-  AD --> CORE["🧠 LLM Agents"]
-  ED --> CORE
-  EN --> CORE
-  UX --> CORE
-
-  CORE --> OUT1["💬 Discussion-based Learning"]
-  CORE --> OUT2["🧪 AI Literacy Workshops"]
-  CORE --> OUT3["🖥️ Full-stack Systems"]
-
-  OUT1 --> IMPACT["🚀 Human × AI Coexistence"]
-  OUT2 --> IMPACT
-  OUT3 --> IMPACT
-
-  classDef focus fill:#101018,stroke:#FF2D95,stroke-width:2px,color:#E8E0D0
-  classDef core fill:#0B1520,stroke:#2DE2E6,stroke-width:2px,color:#E8E0D0
-  classDef out fill:#141018,stroke:#E8E0D0,stroke-width:1.5px,color:#E8E0D0
-  classDef impact fill:#07070C,stroke:#FF2D95,stroke-width:3px,color:#2DE2E6
-
-  class AD,ED,EN,UX focus
-  class CORE core
-  class OUT1,OUT2,OUT3 out
-  class IMPACT impact
-```
-
 <img src="./data/rpg/pixel-divider.svg" width="100%" alt="" />
 
 </div>
