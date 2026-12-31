@@ -64,13 +64,28 @@ jobs:
     steps:
       - name: Checkout your repository using git
         uses: actions/checkout@v7
-      - name: Install, build, and upload your site
-        uses: withastro/action@v6
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: tools/site-meta/go.mod
+      - name: Install and build
         env:
           MICROCMS_SERVICE_DOMAIN: ${{ secrets.MICROCMS_SERVICE_DOMAIN }}
           MICROCMS_API_KEY: ${{ secrets.MICROCMS_API_KEY }}
           PUBLIC_TURNSTILE_SITE_KEY: ${{ secrets.PUBLIC_TURNSTILE_SITE_KEY }}
           PUBLIC_CONTACT_API_URL: ${{ secrets.PUBLIC_CONTACT_API_URL }}
+        run: |
+          npm ci
+          npm run build
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
         # GitHub → Settings → Secrets and variables → Actions に
         # MICROCMS_* / PUBLIC_TURNSTILE_SITE_KEY / PUBLIC_CONTACT_API_URL
         # Turnstile の Secret Key は Worker の Encrypted Secret のみ

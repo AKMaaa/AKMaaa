@@ -1,0 +1,197 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { contactEmail } from '../data/bio';
+import { localePath, navLabels, t, type Locale } from '../library/i18n';
+
+type Props = { locale: Locale };
+const { locale } = Astro.props;
+const copy = t(locale);
+
+const turnstileSiteKey = (import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '').trim();
+const contactApiRaw = (import.meta.env.PUBLIC_CONTACT_API_URL ?? '').trim();
+const contactApi = contactApiRaw || 'https://akmaaa-contact.akmaaa.workers.dev';
+const formsubmitAction = `https://formsubmit.co/${contactEmail}`;
+const turnstileEnabled = turnstileSiteKey.length > 0;
+const sent = Astro.url.searchParams.get('sent') === '1';
+const errored = Astro.url.searchParams.get('error') === '1';
+const thanks = `https://akmaaa.github.io${localePath(locale, '/contact/')}?sent=1`;
+---
+
+<BaseLayout
+	title="contact | Maeda Akira"
+	description={copy.contactDescription}
+	current="contact"
+	pageLabel={navLabels[locale].contact}
+	locale={locale}
+>
+	<div class="contact-intro">
+		<a class="mail" href={`mailto:${contactEmail}`}>{contactEmail}</a>
+		<p class="contact-sent" data-contact-sent hidden={!sent}>{copy.contactSent}</p>
+		<p class="contact-error" data-contact-error hidden={!errored}>{copy.contactError}</p>
+	</div>
+
+	<form
+		class="contact-form"
+		action={formsubmitAction}
+		method="POST"
+		data-turnstile={turnstileEnabled ? 'on' : 'off'}
+		data-verify-url={contactApi}
+		data-formsubmit={formsubmitAction}
+		data-sending={copy.contactSending}
+		data-auth-fail={copy.contactAuthFail}
+		data-network={copy.contactNetwork}
+	>
+		<input type="hidden" name="_subject" value="Portfolio contact — Maeda Akira" />
+		<input type="hidden" name="_template" value="table" />
+		<input type="hidden" name="_captcha" value="false" />
+		<input type="hidden" name="_next" value={thanks} />
+		<input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+		<label>
+			<span>{copy.contactName}</span>
+			<input type="text" name="name" required autocomplete="name" placeholder="Your name" />
+		</label>
+
+		<label>
+			<span>{copy.contactEmail}</span>
+			<input type="email" name="email" required autocomplete="email" placeholder="you@example.com" />
+		</label>
+
+		<label>
+			<span>{copy.contactMessage}</span>
+			<textarea name="message" rows="6" required placeholder="Message"></textarea>
+		</label>
+
+		{
+			turnstileEnabled ? (
+				<div class="turnstile-field">
+					<span class="turnstile-label">verification</span>
+					<div
+						class="cf-turnstile"
+						data-sitekey={turnstileSiteKey}
+						data-theme="light"
+						data-size="normal"
+						data-callback="onContactTurnstileSuccess"
+						data-expired-callback="onContactTurnstileExpire"
+						data-error-callback="onContactTurnstileExpire"
+						data-retry="auto"
+					/>
+				</div>
+			) : (
+				<p class="turnstile-missing">{copy.contactTurnstile}</p>
+			)
+		}
+
+		<p class="contact-status" data-contact-status hidden></p>
+
+		<div class="actions">
+			<button type="submit" disabled={turnstileEnabled} data-contact-submit>
+				{copy.contactSend}
+			</button>
+		</div>
+	</form>
+</BaseLayout>
+
+{
+	turnstileEnabled && (
+		<script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer />
+	)
+}
+
+<script is:inline>
+	(() => {
+		const params = new URLSearchParams(window.location.search);
+		const sentEl = document.querySelector('[data-contact-sent]');
+		const errorEl = document.querySelector('[data-contact-error]');
+		if (sentEl instanceof HTMLElement) sentEl.hidden = params.get('sent') !== '1';
+		if (errorEl instanceof HTMLElement) errorEl.hidden = params.get('error') !== '1';
+
+		const form = document.querySelector('.contact-form');
+		const submit = document.querySelector('[data-contact-submit]');
+		const statusEl = document.querySelector('[data-contact-status]');
+		if (!(form instanceof HTMLFormElement) || !(submit instanceof HTMLButtonElement)) return;
+
+		const gated = form.dataset.turnstile === 'on';
+		const verifyUrl = form.dataset.verifyUrl || '';
+		const formsubmit = form.dataset.formsubmit || form.action;
+
+		const setStatus = (text, show) => {
+			if (!(statusEl instanceof HTMLElement)) return;
+			statusEl.hidden = !show;
+			statusEl.textContent = text || '';
+		};
+
+		window.onContactTurnstileSuccess = () => {
+			if (gated) submit.disabled = false;
+		};
+
+		window.onContactTurnstileExpire = () => {
+			if (gated) submit.disabled = true;
+		};
+
+		form.addEventListener('submit', async (event) => {
+			if (!gated || !verifyUrl) return;
+
+			const token = form.querySelector(
+				'textarea[name="cf-turnstile-response"], input[name="cf-turnstile-response"]',
+			);
+			const value =
+				token instanceof HTMLTextAreaElement || token instanceof HTMLInputElement
+					? token.value.trim()
+					: '';
+			if (!value) {
+				event.preventDefault();
+				submit.disabled = true;
+				return;
+			}
+
+			event.preventDefault();
+			submit.disabled = true;
+			setStatus(form.dataset.sending || '', true);
+
+			const fd = new FormData(form);
+			fd.set('_mode', 'verify');
+
+			try {
+				const res = await fetch(verifyUrl, {
+					method: 'POST',
+					body: fd,
+					headers: { Accept: 'application/json' },
+				});
+				const data = await res.json().catch(() => ({}));
+				if (!res.ok || !data.ok) {
+					setStatus(form.dataset.authFail || '', true);
+					submit.disabled = false;
+					return;
+				}
+
+				const bridge = document.createElement('form');
+				bridge.method = 'POST';
+				bridge.action = formsubmit;
+				bridge.style.display = 'none';
+
+				const pass = ['name', 'email', 'message', '_subject', '_template', '_captcha', '_next'];
+				for (const key of pass) {
+					const val = fd.get(key);
+					if (typeof val !== 'string') continue;
+					const input = document.createElement('input');
+					input.type = 'hidden';
+					input.name = key;
+					input.value = val;
+					bridge.appendChild(input);
+				}
+				const reply = document.createElement('input');
+				reply.type = 'hidden';
+				reply.name = '_replyto';
+				reply.value = String(fd.get('email') || '');
+				bridge.appendChild(reply);
+
+				document.body.appendChild(bridge);
+				bridge.submit();
+			} catch (err) {
+				setStatus(form.dataset.network || '', true);
+				submit.disabled = false;
+			}
+		});
+	})();
+</script>

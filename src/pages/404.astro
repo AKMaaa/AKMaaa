@@ -1,0 +1,127 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { localeFromPathname, localePath, t } from '../library/i18n';
+
+const locale = localeFromPathname(Astro.url.pathname);
+const copy = t(locale);
+---
+
+<BaseLayout
+	title={`${copy.notFoundTitle} | Maeda Akira`}
+	description={copy.notFoundBody}
+	current="home"
+	pageLabel="404"
+	locale={locale}
+>
+	<div class="not-found" data-not-found>
+		<p>{copy.notFoundTitle}</p>
+		<p class="page-lead">{copy.notFoundBody}</p>
+		<p><a href={localePath(locale, '/')}>{copy.notFoundHome}</a></p>
+	</div>
+</BaseLayout>
+
+<script>
+	const copies = {
+		ja: {
+			title: 'ページが見つかりません',
+			body: 'アドレスが変わったか、ページがありません。',
+			home: '/AKMaaa/',
+			homeLabel: 'ホーム',
+			lang: 'ja',
+			dir: 'ltr',
+			langNav: '言語',
+			nav: ['ニュース', '研究', '作品', '写真', '趣味', 'プロフィール', '連絡', '検索'],
+		},
+		en: {
+			title: 'Page not found',
+			body: 'The address may have changed, or the page is not here.',
+			home: '/AKMaaa/en/',
+			homeLabel: 'home',
+			lang: 'en',
+			dir: 'ltr',
+			langNav: 'Language',
+			nav: ['news', 'research', 'works', 'photographs', 'hobbies', 'profile', 'contact', 'search'],
+		},
+		ko: {
+			title: '페이지를 찾을 수 없습니다',
+			body: '주소가 바뀌었거나 페이지가 없습니다.',
+			home: '/AKMaaa/ko/',
+			homeLabel: '홈',
+			lang: 'ko',
+			dir: 'ltr',
+			langNav: '언어',
+			nav: ['소식', '연구', '작품', '사진', '취미', '프로필', '연락', '검색'],
+		},
+		zh: {
+			title: '找不到页面',
+			body: '地址可能已更改，或页面不存在。',
+			home: '/AKMaaa/zh/',
+			homeLabel: '首页',
+			lang: 'zh-Hans',
+			dir: 'ltr',
+			langNav: '语言',
+			nav: ['动态', '研究', '作品', '照片', '兴趣', '简介', '联系', '搜索'],
+		},
+		fr: {
+			title: 'Page introuvable',
+			body: 'L’adresse a peut-être changé, ou la page n’existe pas.',
+			home: '/AKMaaa/fr/',
+			homeLabel: 'accueil',
+			lang: 'fr',
+			dir: 'ltr',
+			langNav: 'Langue',
+			nav: ['actualités', 'recherche', 'réalisations', 'photographies', 'loisirs', 'profil', 'contact', 'chercher'],
+		},
+		ar: {
+			title: 'الصفحة غير موجودة',
+			body: 'ربما تغيّر العنوان، أو أن الصفحة ليست هنا.',
+			home: '/AKMaaa/ar/',
+			homeLabel: 'الرئيسية',
+			lang: 'ar-SA',
+			dir: 'rtl',
+			langNav: 'اللغة',
+			nav: ['الأخبار', 'الأبحاث', 'الأعمال', 'الصور', 'الهوايات', 'الملف', 'التواصل', 'البحث'],
+		},
+	};
+
+	const first = location.pathname.replace(/^\/AKMaaa\/?/, '').split('/').filter(Boolean)[0];
+	const locale = first && first in copies ? first : 'ja';
+	const copy = copies[locale as keyof typeof copies];
+	document.documentElement.lang = copy.lang;
+	document.documentElement.dir = copy.dir;
+	document.title = `${copy.title} | Maeda Akira`;
+	const root = document.querySelector('[data-not-found]');
+	const label = document.querySelector('.page-label');
+	if (label) label.textContent = '404';
+	if (root) {
+		const [title, body, home] = root.querySelectorAll('p');
+		if (title) title.textContent = copy.title;
+		if (body) body.textContent = copy.body;
+		const link = home?.querySelector('a');
+		if (link) {
+			link.setAttribute('href', copy.home);
+			link.textContent = copy.homeLabel;
+		}
+	}
+
+	const prefix = locale === 'ja' ? '/AKMaaa' : `/AKMaaa/${locale}`;
+	document.querySelectorAll('.nav a, .brand a, [data-not-found] a').forEach((anchor) => {
+		if (!(anchor instanceof HTMLAnchorElement)) return;
+		const url = new URL(anchor.href);
+		const rest = url.pathname.replace(/^\/AKMaaa\/(?:en|ko|zh|fr|ar)?\/?/, '/');
+		anchor.href = `${prefix}${rest === '/' ? '/' : rest}`;
+	});
+	document.querySelectorAll('.nav a').forEach((anchor, index) => {
+		if (copy.nav[index]) anchor.textContent = copy.nav[index];
+	});
+	const current = document.querySelector('[data-lang-current]');
+	if (current) current.textContent = locale;
+	document.querySelector('.lang-switch summary')?.setAttribute('aria-label', copy.langNav);
+	document.querySelectorAll('.lang-switch a').forEach((anchor) => {
+		if (!(anchor instanceof HTMLAnchorElement)) return;
+		const code = anchor.textContent?.trim() || 'ja';
+		anchor.href = code === 'ja' ? '/AKMaaa/' : `/AKMaaa/${code}/`;
+		if (code === locale) anchor.setAttribute('aria-current', 'true');
+		else anchor.removeAttribute('aria-current');
+	});
+</script>

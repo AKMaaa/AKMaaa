@@ -1,0 +1,20 @@
+---
+import ResearchDetailView from '../../../views/ResearchDetailView.astro';
+import { prefixedLocales } from '../../../library/i18n';
+import { requirePrefixedLocale } from '../../../library/locale';
+import { getResearch } from '../../../library/microcms';
+
+export async function getStaticPaths() {
+	const items = await getResearch();
+	return prefixedLocales.flatMap((locale) =>
+		items.map((item) => ({
+			params: { locale, id: item.id },
+		})),
+	);
+}
+
+const locale = requirePrefixedLocale(Astro.params.locale);
+const { id } = Astro.params;
+---
+
+<ResearchDetailView locale={locale} id={id ?? ''} />

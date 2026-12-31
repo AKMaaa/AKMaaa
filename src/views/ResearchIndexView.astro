@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { researchCover } from '../data/research-covers';
+import { localizeResearch } from '../data/research-i18n';
+import { formatDate } from '../library/format';
+import { localePath, navLabels, t, type Locale } from '../library/i18n';
+import { getResearch } from '../library/microcms';
+import { withBase } from '../library/paths';
+
+type Props = { locale: Locale };
+const { locale } = Astro.props;
+const copy = t(locale);
+const items = (await getResearch()).map((item) => localizeResearch(item, locale));
+const researchmapUrl = 'https://researchmap.jp/akira-maeda';
+---
+
+<BaseLayout
+	title="research | Maeda Akira"
+	description={copy.researchDescription}
+	current="research"
+	pageLabel={navLabels[locale].research}
+	locale={locale}
+>
+	<p class="page-lead">
+		{copy.researchLead}{' '}
+		<a href={researchmapUrl} target="_blank" rel="noopener noreferrer">{copy.researchMap}</a>
+		{copy.researchLeadEnd}
+	</p>
+
+	{
+		items.length === 0 ? (
+			<p class="empty">{copy.empty}</p>
+		) : (
+			<ul class="research-grid">
+				{items.map((item) => {
+					const local = researchCover(item.id, locale);
+					const src = item.image ? `${item.image.url}?w=480` : local ? withBase(local.src) : '';
+					return (
+						<li>
+							<a class="research-card" href={localePath(locale, `/research/${item.id}/`)}>
+								<span class="research-cover">
+									{src ? (
+										<img
+											src={src}
+											alt={item.image?.alt || local?.alt || ''}
+											width={item.image?.width ?? 1800}
+											height={item.image?.height ?? 1800}
+											loading="lazy"
+											decoding="async"
+										/>
+									) : (
+										<span class="research-cover-placeholder" aria-hidden="true" />
+									)}
+								</span>
+								<span class="research-card-title">{item.title}</span>
+								{item.author && <span class="research-card-author">{item.author}</span>}
+								{item.date && (
+									<time class="research-card-date" datetime={item.date}>
+										{formatDate(item.date, locale)}
+									</time>
+								)}
+							</a>
+						</li>
+					);
+				})}
+			</ul>
+		)
+	}
+</BaseLayout>

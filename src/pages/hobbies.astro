@@ -1,21 +1,5 @@
 ---
-import { hobbies } from '../data/hobbies';
-import BaseLayout from '../layouts/BaseLayout.astro';
+import HobbiesView from '../views/HobbiesView.astro';
 ---
 
-<BaseLayout
-	title="hobbies | Maeda Akira"
-	description="Maeda Akira の趣味"
-	current="hobbies"
-	pageLabel="hobbies"
->
-	<ul class="entry-list hobby-list">
-		{
-			hobbies.map((item) => (
-				<li class="entry">
-					<h2 class="entry-title">{item.title}</h2>
-				</li>
-			))
-		}
-	</ul>
-</BaseLayout>
+<HobbiesView locale="ja" />

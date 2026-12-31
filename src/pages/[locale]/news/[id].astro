@@ -1,0 +1,20 @@
+---
+import NewsDetailView from '../../../views/NewsDetailView.astro';
+import { prefixedLocales } from '../../../library/i18n';
+import { requirePrefixedLocale } from '../../../library/locale';
+import { getNews } from '../../../library/microcms';
+
+export async function getStaticPaths() {
+	const items = await getNews();
+	return prefixedLocales.flatMap((locale) =>
+		items.map((item) => ({
+			params: { locale, id: item.id },
+		})),
+	);
+}
+
+const locale = requirePrefixedLocale(Astro.params.locale);
+const { id } = Astro.params;
+---
+
+<NewsDetailView locale={locale} id={id ?? ''} />

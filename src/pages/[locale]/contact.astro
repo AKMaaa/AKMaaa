@@ -1,0 +1,9 @@
+---
+import ContactView from '../../views/ContactView.astro';
+import { localeStaticPaths, requirePrefixedLocale } from '../../library/locale';
+
+export const getStaticPaths = localeStaticPaths;
+const locale = requirePrefixedLocale(Astro.params.locale);
+---
+
+<ContactView locale={locale} />

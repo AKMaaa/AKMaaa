@@ -1,0 +1,9 @@
+---
+import HobbiesView from '../../views/HobbiesView.astro';
+import { localeStaticPaths, requirePrefixedLocale } from '../../library/locale';
+
+export const getStaticPaths = localeStaticPaths;
+const locale = requirePrefixedLocale(Astro.params.locale);
+---
+
+<HobbiesView locale={locale} />

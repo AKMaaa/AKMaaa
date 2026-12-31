@@ -1,0 +1,19 @@
+---
+import WorksDetailView from '../../../views/WorksDetailView.astro';
+import { works } from '../../../data/works';
+import { prefixedLocales } from '../../../library/i18n';
+import { requirePrefixedLocale } from '../../../library/locale';
+
+export function getStaticPaths() {
+	return prefixedLocales.flatMap((locale) =>
+		works.map((item) => ({
+			params: { locale, id: item.id },
+		})),
+	);
+}
+
+const locale = requirePrefixedLocale(Astro.params.locale);
+const { id } = Astro.params;
+---
+
+<WorksDetailView locale={locale} id={id ?? ''} />

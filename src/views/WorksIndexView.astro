@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { works } from '../data/works';
+import { formatDate } from '../library/format';
+import { localePath, navLabels, t, type Locale } from '../library/i18n';
+import { withBase } from '../library/paths';
+
+type Props = { locale: Locale };
+const { locale } = Astro.props;
+const copy = t(locale);
+---
+
+<BaseLayout
+	title="works | Maeda Akira"
+	description={copy.worksDescription}
+	current="works"
+	pageLabel={navLabels[locale].works}
+	locale={locale}
+>
+	<p class="page-lead">{copy.worksLead}</p>
+	<ul class="works-grid">
+		{
+			works.map((item) => (
+				<li>
+					<a class="works-card" href={localePath(locale, `/works/${item.id}/`)}>
+						<span class:list={['works-cover', item.height > item.width ? 'is-phone' : '']}>
+							<img
+								src={withBase(item.image)}
+								alt=""
+								width={item.width}
+								height={item.height}
+								loading="lazy"
+								decoding="async"
+							/>
+						</span>
+						<span class="works-card-title">{item.title}</span>
+						<span class="works-card-kind">{item.kind[locale]}</span>
+						{item.date && (
+							<time class="works-card-date" datetime={item.date}>
+								{formatDate(item.date, locale)}
+							</time>
+						)}
+					</a>
+				</li>
+			))
+		}
+	</ul>
+</BaseLayout>

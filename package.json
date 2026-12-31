@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && cd tools/site-meta && go run . -dist ../../dist -origin https://akmaaa.github.io -base /AKMaaa",
     "preview": "astro preview",
     "astro": "astro"
   },

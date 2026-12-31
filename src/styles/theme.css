@@ -3,7 +3,8 @@
 :root,
 [data-theme='light'] {
 	--font-serif:
-		'Shippori Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif JP', serif;
+		'Shippori Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif JP', 'AppleMyungjo', 'Songti SC',
+		'Noto Naskh Arabic', 'Geeza Pro', serif;
 	--font-en: 'Cormorant Garamond', 'Times New Roman', Times, serif;
 
 	--bg: #ffffff;

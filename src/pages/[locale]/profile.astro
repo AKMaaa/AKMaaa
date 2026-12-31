@@ -1,0 +1,9 @@
+---
+import ProfileView from '../../views/ProfileView.astro';
+import { localeStaticPaths, requirePrefixedLocale } from '../../library/locale';
+
+export const getStaticPaths = localeStaticPaths;
+const locale = requirePrefixedLocale(Astro.params.locale);
+---
+
+<ProfileView locale={locale} />

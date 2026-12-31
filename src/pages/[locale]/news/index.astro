@@ -1,0 +1,9 @@
+---
+import NewsIndexView from '../../../views/NewsIndexView.astro';
+import { localeStaticPaths, requirePrefixedLocale } from '../../../library/locale';
+
+export const getStaticPaths = localeStaticPaths;
+const locale = requirePrefixedLocale(Astro.params.locale);
+---
+
+<NewsIndexView locale={locale} />

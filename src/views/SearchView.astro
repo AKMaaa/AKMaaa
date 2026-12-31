@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { navLabels, t, type Locale } from '../library/i18n';
+import { withBase } from '../library/paths';
+
+type Props = { locale: Locale };
+const { locale } = Astro.props;
+const copy = t(locale);
+const indexUrl = withBase('/search-index.json');
+---
+
+<BaseLayout
+	title="search | Maeda Akira"
+	description={copy.searchDescription}
+	current="search"
+	pageLabel={navLabels[locale].search}
+	locale={locale}
+>
+	<p class="page-lead">{copy.searchHint}</p>
+	<form class="search-form" role="search" data-search-form>
+		<label for="site-search">{copy.searchLabel}</label>
+		<input
+			id="site-search"
+			type="search"
+			name="q"
+			placeholder={copy.searchPlaceholder}
+			autocomplete="off"
+			data-search-input
+		/>
+	</form>
+	<p class="empty" hidden data-search-empty>{copy.searchEmpty}</p>
+	<ul class="search-results" data-search-results></ul>
+</BaseLayout>
+
+<script define:vars={{ indexUrl, locale }}>
+	const input = document.querySelector('[data-search-input]');
+	const form = document.querySelector('[data-search-form]');
+	const list = document.querySelector('[data-search-results]');
+	const empty = document.querySelector('[data-search-empty]');
+	if (!(input instanceof HTMLInputElement) || !(list instanceof HTMLElement) || !(empty instanceof HTMLElement)) {
+		throw new Error('search ui missing');
+	}
+
+	const params = new URLSearchParams(window.location.search);
+	if (params.get('q')) input.value = params.get('q') || '';
+
+	let records = [];
+
+	const render = () => {
+		const q = input.value.trim().toLowerCase();
+		list.replaceChildren();
+		if (!q) {
+			empty.hidden = true;
+			return;
+		}
+		const hits = records
+			.filter((item) => {
+				if (item.locale !== locale) return false;
+				const hay = `${item.title} ${item.text}`.toLowerCase();
+				return hay.includes(q);
+			})
+			.slice(0, 20);
+		empty.hidden = hits.length > 0;
+		for (const hit of hits) {
+			const li = document.createElement('li');
+			const a = document.createElement('a');
+			a.href = hit.url;
+			const title = document.createElement('strong');
+			title.textContent = hit.title;
+			const meta = document.createElement('span');
+			meta.textContent = hit.path;
+			a.append(title, meta);
+			li.append(a);
+			list.append(li);
+		}
+		const url = new URL(window.location.href);
+		url.searchParams.set('q', input.value.trim());
+		history.replaceState(null, '', url);
+	};
+
+	form?.addEventListener('submit', (event) => {
+		event.preventDefault();
+		render();
+	});
+	input.addEventListener('input', render);
+
+	fetch(indexUrl)
+		.then((res) => res.json())
+		.then((data) => {
+			records = Array.isArray(data) ? data : [];
+			render();
+		})
+		.catch(() => {
+			empty.hidden = false;
+		});
+</script>

@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { photographs } from '../data/photographs';
+import { navLabels, t, type Locale } from '../library/i18n';
+import { withBase } from '../library/paths';
+
+type Props = { locale: Locale };
+const { locale } = Astro.props;
+const copy = t(locale);
+---
+
+<BaseLayout
+	title="photographs | Maeda Akira"
+	description={copy.photographsDescription}
+	current="photographs"
+	pageLabel={navLabels[locale].photographs}
+	locale={locale}
+>
+	<ul class="photo-grid">
+		{
+			photographs.map((photo) => {
+				const portrait = photo.height > photo.width;
+				const classes = [
+					'photo-item',
+					photo.featured ? 'is-featured' : '',
+					portrait ? 'is-portrait' : '',
+				]
+					.filter(Boolean)
+					.join(' ');
+
+				return (
+					<li class={classes}>
+						<figure>
+							<img
+								src={withBase(photo.src)}
+								alt={photo.alt}
+								width={photo.width}
+								height={photo.height}
+								loading="lazy"
+								decoding="async"
+							/>
+							<figcaption class="photo-caption">
+								<strong>{photo.title}</strong>
+								<span>{[photo.place, photo.year].filter(Boolean).join(' / ')}</span>
+							</figcaption>
+						</figure>
+					</li>
+				);
+			})
+		}
+	</ul>
+</BaseLayout>

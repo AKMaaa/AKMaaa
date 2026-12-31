@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { formatDate } from '../library/format';
+import { categoryLabel, localePath, navLabels, t, type Locale } from '../library/i18n';
+import { getNews, hasMicroCMSCredentials } from '../library/microcms';
+
+type Props = { locale: Locale };
+const { locale } = Astro.props;
+const copy = t(locale);
+const items = await getNews();
+const emptyMessage = hasMicroCMSCredentials() ? copy.empty : copy.empty;
+const categories = [
+	...new Set(items.map((item) => item.category).filter((name): name is string => Boolean(name))),
+];
+---
+
+<BaseLayout
+	title="news | Maeda Akira"
+	description={copy.newsDescription}
+	current="news"
+	pageLabel={navLabels[locale].news}
+	locale={locale}
+>
+	{
+		items.length === 0 ? (
+			<p class="empty">{emptyMessage}</p>
+		) : (
+			<>
+				{categories.length > 1 && (
+					<div class="filter-bar" role="group" aria-label={copy.filterNews} data-news-filter>
+						<button type="button" data-filter="all" aria-pressed="true">
+							{copy.filterAll}
+						</button>
+						{categories.map((name) => (
+							<button type="button" data-filter={name} aria-pressed="false">
+								{categoryLabel(locale, name)}
+							</button>
+						))}
+					</div>
+				)}
+				<ul class="news-index" data-news-list>
+					{items.map((item) => (
+						<li data-category={item.category ?? ''}>
+							<a class="news-index-item" href={localePath(locale, `/news/${item.id}/`)}>
+								<span class="news-index-date">
+									{item.date ? (
+										<time datetime={item.date}>{formatDate(item.date, locale)}</time>
+									) : (
+										<span>—</span>
+									)}
+								</span>
+								<span class="news-index-category">{categoryLabel(locale, item.category)}</span>
+								<span class="news-index-title">{item.title}</span>
+							</a>
+						</li>
+					))}
+				</ul>
+				<p class="empty" hidden data-news-empty>
+					{copy.emptyCategory}
+				</p>
+			</>
+		)
+	}
+</BaseLayout>
+
+<script>
+	const buttons = document.querySelectorAll<HTMLButtonElement>('[data-news-filter] button');
+	const rows = document.querySelectorAll<HTMLElement>('[data-news-list] > li');
+	const empty = document.querySelector<HTMLElement>('[data-news-empty]');
+	const names = new Set([...buttons].map((button) => button.dataset.filter));
+
+	const apply = (filter: string, updateUrl: boolean) => {
+		buttons.forEach((button) =>
+			button.setAttribute('aria-pressed', button.dataset.filter === filter ? 'true' : 'false'),
+		);
+
+		let shown = 0;
+		rows.forEach((row) => {
+			const visible = filter === 'all' || row.dataset.category === filter;
+			row.hidden = !visible;
+			if (visible) shown += 1;
+		});
+		if (empty) empty.hidden = shown > 0;
+
+		if (!updateUrl) return;
+		const url = new URL(window.location.href);
+		if (filter === 'all') url.searchParams.delete('category');
+		else url.searchParams.set('category', filter);
+		history.replaceState(null, '', url);
+	};
+
+	buttons.forEach((button) => {
+		button.addEventListener('click', () => apply(button.dataset.filter ?? 'all', true));
+	});
+
+	const requested = new URLSearchParams(window.location.search).get('category');
+	if (requested && names.has(requested)) apply(requested, false);
+</script>

@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { hobbies } from '../data/hobbies';
+import { navLabels, t, type Locale } from '../library/i18n';
+
+type Props = { locale: Locale };
+const { locale } = Astro.props;
+const copy = t(locale);
+---
+
+<BaseLayout
+	title="hobbies | Maeda Akira"
+	description={copy.hobbiesDescription}
+	current="hobbies"
+	pageLabel={navLabels[locale].hobbies}
+	locale={locale}
+>
+	<ul class="entry-list hobby-list">
+		{
+			hobbies.map((item) => (
+				<li class="entry">
+					<h2 class="entry-title">{item.title}</h2>
+				</li>
+			))
+		}
+	</ul>
+</BaseLayout>

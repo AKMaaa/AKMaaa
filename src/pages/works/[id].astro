@@ -1,0 +1,14 @@
+---
+import WorksDetailView from '../../views/WorksDetailView.astro';
+import { works } from '../../data/works';
+
+export function getStaticPaths() {
+	return works.map((item) => ({
+		params: { id: item.id },
+	}));
+}
+
+const { id } = Astro.params;
+---
+
+<WorksDetailView locale="ja" id={id ?? ''} />

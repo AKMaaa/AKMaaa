@@ -1,4 +1,15 @@
 ---
+import {
+	htmlDir,
+	htmlLang,
+	localeLabels,
+	localePath,
+	locales,
+	navLabels,
+	switchLocaleHref,
+	t,
+	type Locale,
+} from '../library/i18n';
 import { withBase } from '../library/paths';
 import '../styles/theme.css';
 
@@ -10,36 +21,53 @@ type NavId =
 	| 'photographs'
 	| 'hobbies'
 	| 'profile'
-	| 'contact';
+	| 'contact'
+	| 'search';
 
 type Props = {
 	title: string;
 	description?: string;
 	current: NavId;
 	pageLabel?: string;
+	locale?: Locale;
+	ogImage?: string;
+	ogType?: 'website' | 'article';
 };
 
 const {
 	title,
-	description = 'Maeda Akira — portfolio, research, and works.',
+	description,
 	current,
 	pageLabel,
+	locale = 'ja',
+	ogImage = '/images/og-default.jpg',
+	ogType = 'website',
 } = Astro.props;
 
-const homeHref = withBase('/');
+const copy = t(locale);
+const pageDescription = description ?? copy.siteDescription;
+const homeHref = localePath(locale, '/');
 const nav = [
-	{ id: 'news' as const, href: withBase('/news/'), label: 'news' },
-	{ id: 'research' as const, href: withBase('/research/'), label: 'research' },
-	{ id: 'works' as const, href: withBase('/works/'), label: 'works' },
-	{ id: 'photographs' as const, href: withBase('/photographs/'), label: 'photographs' },
-	{ id: 'hobbies' as const, href: withBase('/hobbies/'), label: 'hobbies' },
-	{ id: 'profile' as const, href: withBase('/profile/'), label: 'profile' },
-	{ id: 'contact' as const, href: withBase('/contact/'), label: 'contact' },
-];
+	{ id: 'news' as const, href: localePath(locale, '/news/') },
+	{ id: 'research' as const, href: localePath(locale, '/research/') },
+	{ id: 'works' as const, href: localePath(locale, '/works/') },
+	{ id: 'photographs' as const, href: localePath(locale, '/photographs/') },
+	{ id: 'hobbies' as const, href: localePath(locale, '/hobbies/') },
+	{ id: 'profile' as const, href: localePath(locale, '/profile/') },
+	{ id: 'contact' as const, href: localePath(locale, '/contact/') },
+	{ id: 'search' as const, href: localePath(locale, '/search/') },
+].map((item) => ({ ...item, label: navLabels[locale][item.id] }));
+
+const site = Astro.site ?? new URL('https://akmaaa.github.io');
+const canonical = new URL(Astro.url.pathname, site).href;
+const ogImageUrl = ogImage.startsWith('http')
+	? ogImage
+	: new URL(withBase(ogImage), site).href;
+const rssHref = new URL(withBase('/rss.xml'), site).href;
 ---
 
 <!doctype html>
-<html lang="ja" data-theme="light">
+<html lang={htmlLang[locale]} dir={htmlDir[locale]} data-theme="light">
 	<head>
 		<meta charset="utf-8" />
 		<link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
@@ -47,13 +75,47 @@ const nav = [
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
-		<meta name="description" content={description} />
+		<meta name="description" content={pageDescription} />
+		<link rel="canonical" href={canonical} />
+		<link rel="alternate" type="application/rss+xml" title="Maeda Akira" href={rssHref} />
+		{
+			locales.map((code) => (
+				<link
+					rel="alternate"
+					hreflang={htmlLang[code]}
+					href={new URL(switchLocaleHref(Astro.url.pathname, code), site).href}
+				/>
+			))
+		}
+		<link
+			rel="alternate"
+			hreflang="x-default"
+			href={new URL(switchLocaleHref(Astro.url.pathname, 'ja'), site).href}
+		/>
+		<meta property="og:type" content={ogType} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={pageDescription} />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:image" content={ogImageUrl} />
+		<meta property="og:locale" content={htmlLang[locale].replace('-', '_')} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={pageDescription} />
+		<meta name="twitter:image" content={ogImageUrl} />
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
 			href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Shippori+Mincho:wght@400;500&display=swap"
 			rel="stylesheet"
 		/>
+		{
+			locale === 'ar' && (
+				<link
+					href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500&display=swap"
+					rel="stylesheet"
+				/>
+			)
+		}
 	</head>
 	<body>
 		<div class="shell">
@@ -62,7 +124,7 @@ const nav = [
 					type="button"
 					class="nav-backdrop"
 					hidden
-					aria-label="メニューを閉じる"
+					aria-label={copy.menuClose}
 					data-nav-close
 				></button>
 				<div class="nav-shell" data-nav-shell>
@@ -82,7 +144,7 @@ const nav = [
 								<span class="nav-toggle-line nav-toggle-line-a"></span>
 								<span class="nav-toggle-line nav-toggle-line-b"></span>
 							</span>
-							<span class="nav-toggle-label">menu</span>
+							<span class="nav-toggle-label">{copy.menuOpen}</span>
 						</button>
 					</div>
 					<div class="nav-shell-grow">
@@ -103,6 +165,27 @@ const nav = [
 									}
 								</ul>
 							</nav>
+							<details class="lang-switch">
+								<summary aria-label={copy.langNav}>
+									<span data-lang-current>{localeLabels[locale]}</span>
+									<span class="lang-switch-caret" aria-hidden="true"></span>
+								</summary>
+								<ul>
+									{
+										locales.map((code) => (
+											<li>
+												<a
+													href={switchLocaleHref(Astro.url.pathname, code)}
+													aria-current={code === locale ? 'true' : undefined}
+													hreflang={htmlLang[code]}
+												>
+													{localeLabels[code]}
+												</a>
+											</li>
+										))
+									}
+								</ul>
+							</details>
 						</div>
 					</div>
 				</div>
@@ -114,7 +197,11 @@ const nav = [
 				</p>
 			</header>
 
-			<main class="main" data-home={current === 'home' ? '' : undefined}>
+			<main
+				class="main"
+				data-home={current === 'home' ? '' : undefined}
+				data-current={current}
+			>
 				{pageLabel && <h1 class="page-label">{pageLabel}</h1>}
 				<slot />
 			</main>
@@ -145,6 +232,20 @@ const nav = [
 				if (event.key === 'Escape') setOpen(false);
 			});
 			desktop.addEventListener('change', () => setOpen(false));
+
+			const langSwitch = document.querySelector<HTMLDetailsElement>('.lang-switch');
+			langSwitch?.addEventListener('toggle', () => {
+				if (!langSwitch.open) return;
+				langSwitch.scrollIntoView({ block: 'nearest' });
+			});
+			document.addEventListener('click', (event) => {
+				if (!langSwitch?.open) return;
+				if (event.target instanceof Node && langSwitch.contains(event.target)) return;
+				langSwitch.open = false;
+			});
+			document.addEventListener('keydown', (event) => {
+				if (event.key === 'Escape' && langSwitch) langSwitch.open = false;
+			});
 		</script>
 	</body>
 </html>
@@ -300,7 +401,7 @@ const nav = [
 
 	.nav-shell.is-open .nav-shell-grow {
 		grid-template-rows: 1fr;
-		max-height: min(70svh, 28rem);
+		max-height: min(78svh, 36rem);
 		overflow: auto;
 		pointer-events: auto;
 	}
@@ -308,6 +409,10 @@ const nav = [
 	.nav-shell-grow-inner {
 		min-height: 0;
 		overflow: hidden;
+	}
+
+	.nav-shell.is-open .nav-shell-grow-inner {
+		overflow: visible;
 	}
 
 	.brand {
@@ -1158,7 +1263,13 @@ const nav = [
 	}
 
 	.research-cover img,
-	.research-detail-cover img,
+	.research-detail-cover img {
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
+		background: #f7f5f1;
+	}
+
 	.research-detail-gallery img {
 		width: 100%;
 		height: 100%;
@@ -1177,7 +1288,7 @@ const nav = [
 	}
 
 	.research-detail-cover {
-		aspect-ratio: 16 / 10;
+		aspect-ratio: 1 / 1;
 		margin: 1.5rem 0 1.75rem;
 	}
 
@@ -1413,6 +1524,10 @@ const nav = [
 			align-items: start;
 		}
 
+		.main[data-current='research'] {
+			max-width: 64rem;
+		}
+
 		.research-grid {
 			grid-template-columns: repeat(3, 1fr);
 			gap: 1.6rem 1rem;
@@ -1455,6 +1570,275 @@ const nav = [
 		.bio-org,
 		.bio-note {
 			grid-column: 3;
+		}
+	}
+
+	.lang-switch {
+		position: relative;
+		width: max-content;
+		margin: 0.35rem 1.15rem 1.15rem;
+	}
+
+	.lang-switch summary {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.38rem;
+		list-style: none;
+		cursor: pointer;
+		font-family: var(--font-en);
+		font-size: 0.82rem;
+		font-weight: 300;
+		letter-spacing: 0.08em;
+		color: var(--text);
+		line-height: 1.2;
+	}
+
+	.lang-switch summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.lang-switch summary::marker {
+		content: '';
+	}
+
+	.lang-switch summary::before,
+	.lang-switch summary::after {
+		content: none;
+		display: none;
+	}
+
+	.lang-switch-caret {
+		display: inline-block;
+		width: 0.32rem;
+		height: 0.32rem;
+		border-right: 1px solid currentColor;
+		border-bottom: 1px solid currentColor;
+		transform: rotate(45deg) translateY(-0.08rem);
+	}
+
+	.lang-switch[open] .lang-switch-caret {
+		transform: rotate(225deg) translateY(-0.02rem);
+	}
+
+	.lang-switch ul {
+		margin: 0.45rem 0 0;
+		padding: 0.2rem 0 0;
+		list-style: none;
+		border-top: 1px solid var(--line);
+	}
+
+	.lang-switch a {
+		display: block;
+		min-width: 4.5rem;
+		padding: 0.38rem 0;
+		font-family: var(--font-en);
+		font-size: 0.8rem;
+		font-weight: 300;
+		letter-spacing: 0.08em;
+		color: var(--muted);
+		text-decoration: none;
+	}
+
+	.lang-switch a[aria-current='true'],
+	.lang-switch a:hover {
+		color: var(--text);
+	}
+
+	@media (min-width: 768px) {
+		.lang-switch {
+			margin: 1.35rem 0 0;
+		}
+
+		.lang-switch ul {
+			position: absolute;
+			z-index: 6;
+			top: calc(100% + 0.4rem);
+			left: 0;
+			min-width: 4.5rem;
+			padding: 0.35rem 0;
+			background: #ffffff;
+			border-top: none;
+			border-bottom: 1px solid var(--line);
+		}
+	}
+
+	.search-form {
+		margin: 0 0 2rem;
+	}
+
+	.search-form label {
+		display: block;
+		margin: 0 0 0.45rem;
+		font-family: var(--font-en);
+		font-size: 0.82rem;
+		font-weight: 300;
+		color: var(--muted);
+	}
+
+	.search-form input {
+		width: 100%;
+		max-width: 28rem;
+		border: none;
+		border-bottom: 1px solid var(--line-strong);
+		border-radius: 0;
+		background: transparent;
+		padding: 0.35rem 0;
+		font-family: var(--font-serif);
+		font-size: 1rem;
+		color: var(--text);
+		box-shadow: none;
+	}
+
+	.search-form input:focus {
+		outline: none;
+		border-bottom-color: var(--text);
+	}
+
+	.search-results {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.search-results li + li {
+		border-top: 1px solid var(--line);
+	}
+
+	.search-results a {
+		display: block;
+		padding: 0.9rem 0;
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.search-results strong {
+		display: block;
+		font-weight: 400;
+	}
+
+	.search-results span {
+		display: block;
+		margin-top: 0.2rem;
+		font-family: var(--font-en);
+		font-size: 0.78rem;
+		color: var(--muted);
+	}
+
+	.works-grid {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 2.25rem 1.25rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.works-card {
+		display: flex;
+		flex-direction: column;
+		gap: 0.45rem;
+		color: inherit;
+	}
+
+	.works-cover {
+		display: block;
+		overflow: hidden;
+		background: #f7f6f4;
+		border: 1px solid var(--line);
+	}
+
+	.works-cover img {
+		width: 100%;
+		height: auto;
+	}
+
+	.works-cover.is-phone {
+		display: flex;
+		justify-content: center;
+		padding: 1rem 0;
+	}
+
+	.works-cover.is-phone img {
+		width: auto;
+		max-height: 16rem;
+	}
+
+	.works-card-title {
+		font-family: var(--font-serif);
+		font-size: 0.98rem;
+		font-weight: 500;
+		line-height: 1.45;
+	}
+
+	.works-card:hover .works-card-title,
+	.works-card:focus-visible .works-card-title {
+		text-decoration: underline;
+		text-underline-offset: 0.18em;
+	}
+
+	.works-card-kind,
+	.works-card-date {
+		font-family: var(--font-en);
+		font-size: 0.74rem;
+		font-weight: 300;
+		color: var(--muted);
+	}
+
+	.work-detail-cover {
+		margin: 1.5rem 0 1.5rem;
+		border: 1px solid var(--line);
+		background: #f7f6f4;
+	}
+
+	.work-detail-cover.is-phone {
+		max-width: 18rem;
+	}
+
+	.not-found p {
+		max-width: 28em;
+	}
+
+	@media (min-width: 768px) {
+		.works-grid {
+			grid-template-columns: 1fr 1fr;
+		}
+	}
+
+	html[lang='ja'] .nav a,
+	html[lang='ko'] .nav a,
+	html[lang='zh-Hans'] .nav a,
+	html[lang='ar-SA'] .nav a,
+	html[lang='ja'] .page-label,
+	html[lang='ko'] .page-label,
+	html[lang='zh-Hans'] .page-label,
+	html[lang='ar-SA'] .page-label {
+		font-family: var(--font-serif);
+		font-style: normal;
+		letter-spacing: 0.02em;
+	}
+
+	html[lang='ar-SA'] {
+		--font-serif: 'Noto Naskh Arabic', 'Geeza Pro', 'Arial', serif;
+		--font-en: 'Noto Naskh Arabic', 'Geeza Pro', 'Arial', serif;
+	}
+
+	html[dir='rtl'] .side,
+	html[dir='rtl'] .nav,
+	html[dir='rtl'] .nav a,
+	html[dir='rtl'] .page-label,
+	html[dir='rtl'] .main,
+	html[dir='rtl'] .brand {
+		text-align: right;
+	}
+
+	html[dir='rtl'] .lang-switch ul {
+		left: auto;
+		right: 0;
+	}
+
+	@media (min-width: 768px) {
+		html[dir='rtl'] .side {
+			padding: 4rem 3.25rem 3rem 2.25rem;
 		}
 	}
 

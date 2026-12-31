@@ -1,0 +1,9 @@
+---
+import HomeView from '../../views/HomeView.astro';
+import { localeStaticPaths, requirePrefixedLocale } from '../../library/locale';
+
+export const getStaticPaths = localeStaticPaths;
+const locale = requirePrefixedLocale(Astro.params.locale);
+---
+
+<HomeView locale={locale} />

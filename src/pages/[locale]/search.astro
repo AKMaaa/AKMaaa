@@ -1,0 +1,9 @@
+---
+import SearchView from '../../views/SearchView.astro';
+import { localeStaticPaths, requirePrefixedLocale } from '../../library/locale';
+
+export const getStaticPaths = localeStaticPaths;
+const locale = requirePrefixedLocale(Astro.params.locale);
+---
+
+<SearchView locale={locale} />

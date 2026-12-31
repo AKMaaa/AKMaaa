@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { t, type Locale } from '../library/i18n';
+import { withBase } from '../library/paths';
+
+type Props = { locale: Locale };
+const { locale } = Astro.props;
+const copy = t(locale);
+---
+
+<BaseLayout title="Maeda Akira" description={copy.siteDescription} current="home" locale={locale}>
+	<figure class="home-figure">
+		<img
+			src={withBase('/images/home-hero.webp')}
+			alt={copy.homeAlt}
+			width="1024"
+			height="682"
+		/>
+		<figcaption class="home-caption">{copy.homeCaption}</figcaption>
+	</figure>
+</BaseLayout>

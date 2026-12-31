@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getWork } from '../data/works';
+import { formatDate } from '../library/format';
+import { localePath, navLabels, t, type Locale } from '../library/i18n';
+import { withBase } from '../library/paths';
+
+type Props = { locale: Locale; id: string };
+const { locale, id } = Astro.props;
+const copy = t(locale);
+const item = getWork(id);
+
+if (!item) {
+	return Astro.redirect(localePath(locale, '/works/'));
+}
+---
+
+<BaseLayout
+	title={`${item.title} | works | Maeda Akira`}
+	description={item.summary[locale]}
+	current="works"
+	pageLabel={navLabels[locale].works}
+	locale={locale}
+	ogType="article"
+	ogImage={item.image}
+>
+	<article class="article">
+		<header class="article-header">
+			<p class="entry-meta">
+				<span>{item.kind[locale]}</span>
+				{
+					item.date ? (
+						<>
+							<span class="article-meta-sep" aria-hidden="true">
+								/
+							</span>
+							<time datetime={item.date}>{formatDate(item.date, locale)}</time>
+						</>
+					) : (
+						<>
+							<span class="article-meta-sep" aria-hidden="true">
+								/
+							</span>
+							<span>{copy.mockNote}</span>
+						</>
+					)
+				}
+			</p>
+			<h1 class="article-title">{item.title}</h1>
+		</header>
+
+		<figure class:list={['work-detail-cover', item.height > item.width ? 'is-phone' : '']}>
+			<img
+				src={withBase(item.image)}
+				alt=""
+				width={item.width}
+				height={item.height}
+			/>
+		</figure>
+
+		<div class="article-body">
+			<p>{item.summary[locale]}</p>
+			<p>{item.detail[locale]}</p>
+		</div>
+
+		{
+			item.url && (
+				<p class="entry-links">
+					<a href={item.url} target="_blank" rel="noopener noreferrer">
+						{copy.openSite}
+					</a>
+				</p>
+			)
+		}
+
+		<p class="article-back">
+			<a href={localePath(locale, '/works/')}>{copy.backWorks}</a>
+		</p>
+	</article>
+</BaseLayout>

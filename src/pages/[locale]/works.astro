@@ -1,0 +1,9 @@
+---
+import WorksIndexView from '../../views/WorksIndexView.astro';
+import { localeStaticPaths, requirePrefixedLocale } from '../../library/locale';
+
+export const getStaticPaths = localeStaticPaths;
+const locale = requirePrefixedLocale(Astro.params.locale);
+---
+
+<WorksIndexView locale={locale} />

@@ -1,0 +1,9 @@
+---
+import ResearchIndexView from '../../views/ResearchIndexView.astro';
+import { localeStaticPaths, requirePrefixedLocale } from '../../library/locale';
+
+export const getStaticPaths = localeStaticPaths;
+const locale = requirePrefixedLocale(Astro.params.locale);
+---
+
+<ResearchIndexView locale={locale} />
