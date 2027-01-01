@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { works } from '../data/works';
-import { formatDate } from '../library/format';
 import { localePath, navLabels, t, type Locale } from '../library/i18n';
 import { withBase } from '../library/paths';
 
@@ -23,23 +22,20 @@ const copy = t(locale);
 			works.map((item) => (
 				<li>
 					<a class="works-card" href={localePath(locale, `/works/${item.id}/`)}>
-						<span class:list={['works-cover', item.height > item.width ? 'is-phone' : '']}>
+						<span class="works-cover">
 							<img
 								src={withBase(item.image)}
-								alt=""
+								alt={item.title}
 								width={item.width}
 								height={item.height}
 								loading="lazy"
 								decoding="async"
 							/>
+							<span class="works-cover-action">{copy.worksView}</span>
 						</span>
-						<span class="works-card-title">{item.title}</span>
 						<span class="works-card-kind">{item.kind[locale]}</span>
-						{item.date && (
-							<time class="works-card-date" datetime={item.date}>
-								{formatDate(item.date, locale)}
-							</time>
-						)}
+						<span class="works-card-title">{item.title}</span>
+						<span class="works-card-summary">{item.summary[locale]}</span>
 					</a>
 				</li>
 			))

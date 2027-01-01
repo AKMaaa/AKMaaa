@@ -1528,6 +1528,10 @@ const rssHref = new URL(withBase('/rss.xml'), site).href;
 			max-width: 64rem;
 		}
 
+		.main[data-current='works'] {
+			max-width: 68rem;
+		}
+
 		.research-grid {
 			grid-template-columns: repeat(3, 1fr);
 			gap: 1.6rem 1rem;
@@ -1727,7 +1731,7 @@ const rssHref = new URL(withBase('/rss.xml'), site).href;
 	.works-grid {
 		display: grid;
 		grid-template-columns: 1fr;
-		gap: 2.25rem 1.25rem;
+		gap: 2.75rem 1.75rem;
 		margin: 0;
 		padding: 0;
 		list-style: none;
@@ -1736,62 +1740,101 @@ const rssHref = new URL(withBase('/rss.xml'), site).href;
 	.works-card {
 		display: flex;
 		flex-direction: column;
-		gap: 0.45rem;
+		gap: 0.55rem;
 		color: inherit;
+		text-decoration: none;
+	}
+
+	.works-card:focus-visible {
+		outline: 1px solid var(--focus);
+		outline-offset: 6px;
 	}
 
 	.works-cover {
+		position: relative;
 		display: block;
 		overflow: hidden;
-		background: #f7f6f4;
-		border: 1px solid var(--line);
+		aspect-ratio: 16 / 10;
+		border-radius: 8px;
+		background: #f4f1ea;
 	}
 
 	.works-cover img {
 		width: 100%;
-		height: auto;
+		height: 100%;
+		object-fit: cover;
+		transform: scale(1);
+		transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
 	}
 
-	.works-cover.is-phone {
-		display: flex;
-		justify-content: center;
-		padding: 1rem 0;
+	.works-cover-action {
+		position: absolute;
+		right: 0.9rem;
+		bottom: 0.9rem;
+		padding: 0.38rem 0.75rem;
+		border-radius: 999px;
+		background: rgba(255, 255, 255, 0.94);
+		color: #1c1917;
+		font-family: var(--font-en);
+		font-size: 0.72rem;
+		letter-spacing: 0.08em;
+		opacity: 0;
+		transform: translateY(0.45rem);
+		transition:
+			opacity 280ms ease,
+			transform 280ms ease;
 	}
 
-	.works-cover.is-phone img {
-		width: auto;
-		max-height: 16rem;
+	.works-card:hover .works-cover img,
+	.works-card:focus-visible .works-cover img {
+		transform: scale(1.045);
+	}
+
+	.works-card:hover .works-cover-action,
+	.works-card:focus-visible .works-cover-action {
+		opacity: 1;
+		transform: none;
 	}
 
 	.works-card-title {
 		font-family: var(--font-serif);
-		font-size: 0.98rem;
+		font-size: 1.2rem;
 		font-weight: 500;
-		line-height: 1.45;
+		line-height: 1.4;
+		letter-spacing: 0.02em;
 	}
 
-	.works-card:hover .works-card-title,
-	.works-card:focus-visible .works-card-title {
-		text-decoration: underline;
-		text-underline-offset: 0.18em;
-	}
-
-	.works-card-kind,
-	.works-card-date {
+	.works-card-kind {
+		display: inline-flex;
+		width: fit-content;
+		margin-top: 0.15rem;
+		padding: 0.18rem 0.7rem;
+		border: 1px solid var(--line-strong);
+		border-radius: 999px;
 		font-family: var(--font-en);
-		font-size: 0.74rem;
-		font-weight: 300;
-		color: var(--muted);
+		font-size: 0.7rem;
+		font-weight: 400;
+		letter-spacing: 0.06em;
+		color: var(--text-secondary);
+	}
+
+	.works-card-summary {
+		max-width: 36em;
+		font-size: 0.9rem;
+		line-height: 1.7;
+		color: var(--text-secondary);
 	}
 
 	.work-detail-cover {
 		margin: 1.5rem 0 1.5rem;
-		border: 1px solid var(--line);
+		overflow: hidden;
+		border-radius: 8px;
 		background: #f7f6f4;
 	}
 
-	.work-detail-cover.is-phone {
-		max-width: 18rem;
+	.work-detail-cover img {
+		width: 100%;
+		height: auto;
 	}
 
 	.not-found p {
@@ -1801,7 +1844,13 @@ const rssHref = new URL(withBase('/rss.xml'), site).href;
 	@media (min-width: 768px) {
 		.works-grid {
 			grid-template-columns: 1fr 1fr;
+			gap: 3.25rem 2rem;
 		}
+	}
+
+	html[dir='rtl'] .works-cover-action {
+		right: auto;
+		left: 0.9rem;
 	}
 
 	html[lang='ja'] .nav a,
@@ -1811,7 +1860,15 @@ const rssHref = new URL(withBase('/rss.xml'), site).href;
 	html[lang='ja'] .page-label,
 	html[lang='ko'] .page-label,
 	html[lang='zh-Hans'] .page-label,
-	html[lang='ar-SA'] .page-label {
+	html[lang='ar-SA'] .page-label,
+	html[lang='ja'] .works-card-kind,
+	html[lang='ko'] .works-card-kind,
+	html[lang='zh-Hans'] .works-card-kind,
+	html[lang='ar-SA'] .works-card-kind,
+	html[lang='ja'] .works-cover-action,
+	html[lang='ko'] .works-cover-action,
+	html[lang='zh-Hans'] .works-cover-action,
+	html[lang='ar-SA'] .works-cover-action {
 		font-family: var(--font-serif);
 		font-style: normal;
 		letter-spacing: 0.02em;
@@ -1847,6 +1904,11 @@ const rssHref = new URL(withBase('/rss.xml'), site).href;
 		*::before,
 		*::after {
 			transition: none !important;
+		}
+
+		.works-card:hover .works-cover img,
+		.works-card:focus-visible .works-cover img {
+			transform: none;
 		}
 	}
 </style>

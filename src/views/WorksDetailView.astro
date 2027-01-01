@@ -36,23 +36,16 @@ if (!item) {
 							</span>
 							<time datetime={item.date}>{formatDate(item.date, locale)}</time>
 						</>
-					) : (
-						<>
-							<span class="article-meta-sep" aria-hidden="true">
-								/
-							</span>
-							<span>{copy.mockNote}</span>
-						</>
-					)
+					) : null
 				}
 			</p>
 			<h1 class="article-title">{item.title}</h1>
 		</header>
 
-		<figure class:list={['work-detail-cover', item.height > item.width ? 'is-phone' : '']}>
+		<figure class="work-detail-cover">
 			<img
 				src={withBase(item.image)}
-				alt=""
+				alt={item.title}
 				width={item.width}
 				height={item.height}
 			/>

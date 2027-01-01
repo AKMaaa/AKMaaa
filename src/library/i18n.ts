@@ -157,6 +157,7 @@ type Dict = {
 	researchMap: string;
 	worksDescription: string;
 	worksLead: string;
+	worksView: string;
 	photographsDescription: string;
 	hobbiesDescription: string;
 	profileDescription: string;
@@ -201,7 +202,6 @@ type Dict = {
 	profileLead: string;
 	categoryResearch: string;
 	categoryPersonal: string;
-	mockNote: string;
 	openSite: string;
 	menuClose: string;
 	menuOpen: string;
@@ -220,7 +220,8 @@ const dictionaries: Record<Locale, Dict> = {
 		researchLeadEnd: ' を参照してください。',
 		researchMap: 'researchmap',
 		worksDescription: 'Maeda Akira のアプリケーションと Web 作品',
-		worksLead: '公開中のサイトと、画面構成を確かめるための Web モックです。',
+		worksLead: '公開しているサイトとアプリケーションです。',
+		worksView: '見る',
 		photographsDescription: 'Maeda Akira の写真',
 		hobbiesDescription: 'Maeda Akira の趣味',
 		profileDescription: '前田 祥（Maeda Akira）のプロフィール',
@@ -266,7 +267,6 @@ const dictionaries: Record<Locale, Dict> = {
 			'システム情報科学を背景に、教育・コミュニケーション・Web に関わる制作と実践をしています。本業は Fintech、並行して NPO での教育・広報にも関わっています。',
 		categoryResearch: '研究',
 		categoryPersonal: '私的なニュース',
-		mockNote: 'Web mock',
 		openSite: 'サイトを見る',
 		menuClose: 'メニューを閉じる',
 		menuOpen: 'メニュー',
@@ -283,7 +283,8 @@ const dictionaries: Record<Locale, Dict> = {
 		researchLeadEnd: '.',
 		researchMap: 'researchmap',
 		worksDescription: 'Applications and websites by Maeda Akira',
-		worksLead: 'Published sites and web mocks used to check screen structure.',
+		worksLead: 'Published sites and applications.',
+		worksView: 'view',
 		photographsDescription: 'Photographs by Maeda Akira',
 		hobbiesDescription: 'Notes on the hobbies of Maeda Akira',
 		profileDescription: 'Profile of Maeda Akira',
@@ -329,7 +330,6 @@ const dictionaries: Record<Locale, Dict> = {
 			'With a background in systems and information science, I work across education, communication, and the web. My main role is in fintech, and I also work on education and communications with an NPO.',
 		categoryResearch: 'Research',
 		categoryPersonal: 'Personal',
-		mockNote: 'Web mock',
 		openSite: 'Open the site',
 		menuClose: 'Close menu',
 		menuOpen: 'menu',
@@ -346,7 +346,8 @@ const dictionaries: Record<Locale, Dict> = {
 		researchLeadEnd: '에서 볼 수 있습니다.',
 		researchMap: 'researchmap',
 		worksDescription: 'Maeda Akira의 애플리케이션과 웹 작업',
-		worksLead: '공개 중인 사이트와 화면 구성을 확인하기 위한 웹 목업입니다.',
+		worksLead: '공개 중인 사이트와 애플리케이션입니다.',
+		worksView: '보기',
 		photographsDescription: 'Maeda Akira의 사진',
 		hobbiesDescription: 'Maeda Akira의 취미',
 		profileDescription: 'Maeda Akira의 프로필',
@@ -392,7 +393,6 @@ const dictionaries: Record<Locale, Dict> = {
 			'시스템 정보과학을 바탕으로 교육, 커뮤니케이션, 웹에 관한 제작과 실천을 하고 있습니다. 본업은 핀테크이며, NPO에서 교육과 홍보에도 관여합니다.',
 		categoryResearch: '연구',
 		categoryPersonal: '개인 소식',
-		mockNote: 'Web mock',
 		openSite: '사이트 보기',
 		menuClose: '메뉴 닫기',
 		menuOpen: '메뉴',
@@ -409,7 +409,8 @@ const dictionaries: Record<Locale, Dict> = {
 		researchLeadEnd: '。',
 		researchMap: 'researchmap',
 		worksDescription: 'Maeda Akira 的应用与网站作品',
-		worksLead: '已公开的网站，以及用于确认界面结构的网页样稿。',
+		worksLead: '已公开的网站与应用。',
+		worksView: '查看',
 		photographsDescription: 'Maeda Akira 的照片',
 		hobbiesDescription: 'Maeda Akira 的兴趣',
 		profileDescription: 'Maeda Akira 的简介',
@@ -455,7 +456,6 @@ const dictionaries: Record<Locale, Dict> = {
 			'以系统信息科学为背景，从事教育、传播与网页相关的制作和实践。本职在金融科技，同时也参与 NPO 的教育与宣传。',
 		categoryResearch: '研究',
 		categoryPersonal: '个人动态',
-		mockNote: 'Web mock',
 		openSite: '查看网站',
 		menuClose: '关闭菜单',
 		menuOpen: '菜单',
@@ -472,7 +472,8 @@ const dictionaries: Record<Locale, Dict> = {
 		researchLeadEnd: '.',
 		researchMap: 'researchmap',
 		worksDescription: 'Applications et sites de Maeda Akira',
-		worksLead: 'Sites publiés et maquettes web pour vérifier la structure des écrans.',
+		worksLead: 'Sites et applications publiés.',
+		worksView: 'voir',
 		photographsDescription: 'Photographies de Maeda Akira',
 		hobbiesDescription: 'Loisirs de Maeda Akira',
 		profileDescription: 'Profil de Maeda Akira',
@@ -518,7 +519,6 @@ const dictionaries: Record<Locale, Dict> = {
 			'Formé en sciences des systèmes et de l’information, je travaille sur l’éducation, la communication et le web. Mon activité principale est la fintech, et je participe aussi à l’éducation et à la communication d’une association.',
 		categoryResearch: 'Recherche',
 		categoryPersonal: 'Personnel',
-		mockNote: 'Web mock',
 		openSite: 'Voir le site',
 		menuClose: 'Fermer le menu',
 		menuOpen: 'menu',
@@ -535,7 +535,8 @@ const dictionaries: Record<Locale, Dict> = {
 		researchLeadEnd: '.',
 		researchMap: 'researchmap',
 		worksDescription: 'تطبيقات ومواقع Maeda Akira',
-		worksLead: 'مواقع منشورة ونماذج ويب للتحقق من ترتيب الشاشات.',
+		worksLead: 'مواقع وتطبيقات منشورة.',
+		worksView: 'عرض',
 		photographsDescription: 'صور Maeda Akira',
 		hobbiesDescription: 'هوايات Maeda Akira',
 		profileDescription: 'ملف Maeda Akira',
@@ -581,7 +582,6 @@ const dictionaries: Record<Locale, Dict> = {
 			'بخلفية في علوم النظم والمعلومات، أعمل في التعليم والتواصل والويب. عملي الأساسي في التقنية المالية، وأشارك أيضًا في التعليم والتواصل مع منظمة غير ربحية.',
 		categoryResearch: 'بحث',
 		categoryPersonal: 'شخصي',
-		mockNote: 'نموذج ويب',
 		openSite: 'فتح الموقع',
 		menuClose: 'إغلاق القائمة',
 		menuOpen: 'القائمة',
